@@ -1,0 +1,12 @@
+parameters:
+	level: 2
+	paths:
+		- production/carbon-based-variation-swatches-for-woocommerce
+	excludePaths:
+		analyse:
+			- production/carbon-based-variation-swatches-for-woocommerce/includes/cbs-plugins-hub
+	bootstrapFiles:
+		- phpstan-stubs.php
+	scanFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+	treatPhpDocTypesAsCertain: false

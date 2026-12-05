@@ -1,0 +1,70 @@
+name: Sync WordPress.org assets
+
+# Directory icons, banners, and screenshots, plus the stable-tag readme.
+# Use when tags/VERSION already exist and 10up deploy skips with "was already published".
+on:
+  workflow_dispatch:
+
+jobs:
+  assets:
+    name: Sync SVN assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Commit directory images and readme to SVN
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo apt-get install -y subversion
+          test -d .wordpress-org
+          test -f .wordpress-org/icon-128x128.png
+          test -f .wordpress-org/icon-256x256.png
+          test -f .wordpress-org/banner-772x250.png
+          test -f .wordpress-org/banner-1544x500.png
+          for n in 1 2 3 4 5; do
+            test -f ".wordpress-org/screenshot-${n}.png"
+          done
+          readme="production/carbon-based-variation-swatches-for-woocommerce/readme.txt"
+          test -f "$readme"
+          stable="$(awk -F': ' '/^Stable tag:/ { print $2; exit }' "$readme" | tr -d '\r')"
+          test -n "$stable"
+          slug="carbon-based-variation-swatches-for-woocommerce"
+          svn checkout --depth immediates "https://plugins.svn.wordpress.org/${slug}/" svn-wp
+          svn update --set-depth infinity svn-wp/assets
+          svn update "svn-wp/trunk/readme.txt"
+          svn update --set-depth immediates svn-wp/tags
+          svn update "svn-wp/tags/${stable}/readme.txt"
+          cp .wordpress-org/icon-128x128.png \
+             .wordpress-org/icon-256x256.png \
+             .wordpress-org/banner-772x250.png \
+             .wordpress-org/banner-1544x500.png \
+             svn-wp/assets/
+          for n in 1 2 3 4 5; do
+            cp ".wordpress-org/screenshot-${n}.png" svn-wp/assets/
+          done
+          cp "$readme" svn-wp/trunk/readme.txt
+          cp "$readme" "svn-wp/tags/${stable}/readme.txt"
+          cd svn-wp
+          svn add --force \
+            assets/icon-128x128.png assets/icon-256x256.png \
+            assets/banner-772x250.png assets/banner-1544x500.png
+          svn propset svn:mime-type image/png \
+            assets/icon-128x128.png assets/icon-256x256.png \
+            assets/banner-772x250.png assets/banner-1544x500.png
+          for n in 1 2 3 4 5; do
+            svn add --force "assets/screenshot-${n}.png"
+            svn propset svn:mime-type image/png "assets/screenshot-${n}.png"
+          done
+          if [ -f assets/screenshot-6.png ]; then
+            svn delete assets/screenshot-6.png
+          fi
+          svn status
+          svn commit -m "Add directory screenshots and place them after the feature list." \
+            assets trunk/readme.txt "tags/${stable}/readme.txt" \
+            --no-auth-cache --non-interactive \
+            --username "$SVN_USERNAME" --password "$SVN_PASSWORD"

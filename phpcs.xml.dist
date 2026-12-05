@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<ruleset name="Carbon Based Variation Swatches for WooCommerce">
+	<description>PHPCS for Variation Swatches CI — security and DB sniffs.</description>
+
+	<file>production/carbon-based-variation-swatches-for-woocommerce</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/includes/cbs-plugins-hub/*</exclude-pattern>
+
+	<arg value="ps"/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="testVersion" value="8.0-"/>
+
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB"/>
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>

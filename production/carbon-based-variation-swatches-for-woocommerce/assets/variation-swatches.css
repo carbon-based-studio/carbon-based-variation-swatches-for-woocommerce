@@ -1,0 +1,239 @@
+/**
+ * CBS Variation Swatches â€” v2.0.9
+ *
+ * Changelog:
+ * v2.0.9 - Archive Add to cart colour and corner radius come from the theme.
+ * v2.0.8 - Removed 8px margin-bottom on archive ATC; swatch font-size uses --cbs-vs-font-size.
+ *          Swatch button base selector beats WooCommerce `.woocommerce button.button` (font-size 100%).
+ * v2.0.6 - Version bumped to match PHP. No CSS changes.
+ * v2.0.5 - Version bumped to match PHP logic changes. No CSS changes.
+ * v2.0.3 - Version bumped to match PHP logic changes. No CSS changes.
+ * v2.0.2 - Version bumped to match PHP logic changes. No CSS changes.
+ * v2.0.0 - Production release. Version bump only â€” no functional changes.
+ * v1.7.0 - Renamed from cbs-archive-variations.css. No functional changes.
+ * v1.6.1 - Fixed flash of native dropdowns and attribute labels on product page load.
+ *         table.variations:not(.cbs-vs-single-initialized) { visibility: hidden } hides the
+ *         entire table immediately (labels + selects) while preserving layout space.
+ *         visibility:hidden chosen over display:none to prevent layout shift when
+ *         JS fires and buttons appear. Removed .variations_form select[name^="attribute_"]
+ *         display:none rule â€” now redundant.
+ * v1.6.0 - Added single product page styles.
+ *         .cbs-vs-single-row: 3-col desktop layout (calc(33.333% - 4px), gap: 6px).
+ *         .cbs-vs-btn--disabled: uses --cbs-vs-disabled variable (default #bf0202).
+ *         table.variations.cbs-vs-single-initialized: layout overrides replacing WPC's
+ *         .wpcvs-initialized rules from custom CSS.
+ *         Mobile breakpoint: .cbs-vs-single-row falls back to 2-col at â‰¤768px.
+ * v1.5.1 - Version aligned with PHP/JS. No functional changes.
+ * v1.3.3 - Layout shift fix: li.product-type-variable forced to flex column.
+ */
+
+
+/* =============================================================================
+   COLOUR DEFAULTS (overridden by PHP inline block from settings)
+   ============================================================================= */
+:root {
+    --cbs-vs-inactive: #adadad;
+    --cbs-vs-active:   #555555;
+    --cbs-vs-text:     #ffffff;
+    --cbs-vs-disabled: #bf0202;
+    --cbs-vs-font-size: 16px;
+}
+
+
+/* =============================================================================
+   SHARED BUTTON BASE
+   Applies to both archive (.cbs-vs-row) and single product (.cbs-vs-single-row).
+   ============================================================================= */
+/*
+ * Swatch buttons are not Add to Cart: full appearance comes from settings (--cbs-vs-*).
+ * Specificity + !important beats typical theme `.woocommerce … .button` rules.
+ */
+.woocommerce button.cbs-vs-btn.button,
+.woocommerce ul.products li.product button.cbs-vs-btn.button,
+.woocommerce div.product form.cart button.cbs-vs-btn.button,
+.woocommerce .related.products button.cbs-vs-btn.button {
+    height: 32px !important;
+    min-height: 0 !important;
+    line-height: 32px !important;
+    padding: 0 !important;
+    margin: 5px 0 0 !important;
+    font-size: var(--cbs-vs-font-size, 16px) !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    text-transform: none !important;
+    width: auto !important;
+    float: none !important;
+    display: inline-block;
+    background-color: var(--cbs-vs-inactive) !important;
+    color: var(--cbs-vs-text) !important;
+    border: none !important;
+    border-radius: 3px !important;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    box-shadow: none;
+}
+
+.woocommerce button.cbs-vs-btn.button:hover,
+.woocommerce button.cbs-vs-btn.button.cbs-vs-btn--active,
+.woocommerce ul.products li.product button.cbs-vs-btn.button:hover,
+.woocommerce ul.products li.product button.cbs-vs-btn.button.cbs-vs-btn--active,
+.woocommerce div.product form.cart button.cbs-vs-btn.button:hover,
+.woocommerce div.product form.cart button.cbs-vs-btn.button.cbs-vs-btn--active,
+.woocommerce .related.products button.cbs-vs-btn.button:hover,
+.woocommerce .related.products button.cbs-vs-btn.button.cbs-vs-btn--active {
+    background-color: var(--cbs-vs-active) !important;
+    color: var(--cbs-vs-text) !important;
+}
+
+/* Disabled / unavailable combination — single product page only */
+.woocommerce button.cbs-vs-btn.button.cbs-vs-btn--disabled,
+.woocommerce div.product form.cart button.cbs-vs-btn.button.cbs-vs-btn--disabled {
+    background-color: var(--cbs-vs-disabled) !important;
+    color: var(--cbs-vs-text) !important;
+    cursor: default;
+}
+.woocommerce button.cbs-vs-btn.button.cbs-vs-btn--disabled:hover,
+.woocommerce div.product form.cart button.cbs-vs-btn.button.cbs-vs-btn--disabled:hover {
+    background-color: var(--cbs-vs-disabled) !important;
+}
+
+
+/* =============================================================================
+   ARCHIVE / SHOP â€” PRODUCT CARD LAYOUT
+   ============================================================================= */
+li.product-type-variable {
+    display: flex !important;
+    flex-direction: column;
+}
+
+li.product-type-variable > a.woocommerce-LoopProduct-link  { order: 1; }
+li.product-type-variable > .responsive-shop-summary-wrap   { order: 2; }
+li.product-type-variable > .cbs-vs-wrap                    { order: 3; }
+li.product-type-variable > .cbs-vs-atc-btn                 { order: 4; }
+li.product-type-variable > .added_to_cart,
+li.product-type-variable .responsive-shop-summary-wrap .added_to_cart { order: 4; }
+
+
+/* =============================================================================
+   ARCHIVE â€” BUTTON ROW
+   ============================================================================= */
+.cbs-vs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 4px;
+}
+
+/* Archive buttons: 2-column */
+.cbs-vs-row .cbs-vs-btn.button {
+    flex: 1 1 calc(50% - 2px);
+}
+
+/* =============================================================================
+   ARCHIVE â€” PRICE DISPLAY
+   ============================================================================= */
+.cbs-vs-price {
+    height: 1.8em;
+    overflow: hidden;
+    text-align: center;
+}
+
+.cbs-vs-price .woocommerce-Price-amount {
+    font-size: 1em;
+}
+
+
+/* =============================================================================
+   ARCHIVE â€” ADD TO CART BUTTON
+   ============================================================================= */
+.cbs-vs-atc-btn.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.woocommerce .responsive-shop-summary-wrap a.button.cbs-vs-atc-btn {
+    display: none !important;
+}
+
+li.product-type-variable > .cbs-vs-atc-btn {
+    display: block;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+
+/* =============================================================================
+   ARCHIVE â€” HIDE WC / TIERED PRICING RANGE PRICE
+   ============================================================================= */
+.product:has(.cbs-vs-wrap) .responsive-shop-summary-wrap > .price {
+    display: none !important;
+}
+
+
+/* =============================================================================
+   SINGLE PRODUCT PAGE â€” FLASH PREVENTION
+
+   Hides the entire variations table (labels + selects) until JS adds
+   .cbs-vs-single-initialized. visibility:hidden chosen over display:none so the
+   table retains its layout space â€” no jump when buttons appear.
+   ============================================================================= */
+table.variations:not(.cbs-vs-single-initialized) {
+    visibility: hidden;
+}
+
+table.variations.cbs-vs-single-initialized {
+    visibility: visible;
+}
+
+
+/* =============================================================================
+   SINGLE PRODUCT PAGE â€” VARIATIONS TABLE LAYOUT
+   Replaces WPC's table.variations.wpcvs-initialized rules from site custom CSS.
+   ============================================================================= */
+table.variations.cbs-vs-single-initialized tr {
+    display: inline-grid;
+    text-align: left;
+    min-width: 100%;
+}
+
+table.variations.cbs-vs-single-initialized tr .label {
+    width: auto;
+    flex: none;
+    padding: 0;
+}
+
+table.variations.cbs-vs-single-initialized tr .value {
+    padding: 0;
+}
+
+
+/* =============================================================================
+   SINGLE PRODUCT PAGE â€” BUTTON ROW
+   ============================================================================= */
+.cbs-vs-single-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 5px 0;
+}
+
+/* Desktop: 3-column layout matching existing WPC custom CSS */
+.cbs-vs-single-row .cbs-vs-btn.button {
+    flex: 0 0 calc(33.333% - 4px);
+}
+
+
+/* =============================================================================
+   MOBILE
+   ============================================================================= */
+@media screen and (max-width: 768px) {
+    /* Single product: fall back to 2-column on mobile */
+    .cbs-vs-single-row .cbs-vs-btn.button {
+        flex: 0 0 calc(50% - 3px);
+    }
+}
+
+@media screen and (max-width: 438px) {
+    .cbs-vs-row .cbs-vs-btn.button, .related.products .cbs-vs-single-row .cbs-vs-btn.button {
+        flex-basis: 100%;
+    }
+}

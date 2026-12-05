@@ -1,0 +1,55 @@
+/**
+ * Carbon Based Studio — settings saved toast (shared branding).
+ */
+
+/* Hide duplicate core "Settings saved" when the hub toast handles it.
+ * Leave branded plugin notices in the settings band visible (FX / tax listings marked, etc.).
+ */
+body.cbs-settings-screen.cbs-settings-saved #wpbody-content .notice.notice-success:not(.cbs-admin-plugin-notice),
+body.cbs-settings-screen.cbs-settings-saved #wpbody-content div.updated:not(.cbs-admin-plugin-notice),
+body.cbs-settings-screen.cbs-settings-saved #wpbody-content div.error:not(.cbs-admin-plugin-notice),
+body.cbs-settings-screen.cbs-settings-saved #wpbody-content .settings-error.settings-success,
+body.cbs-settings-screen.cbs-settings-saved #setting-error-settings_updated {
+	display: none !important;
+}
+
+.cbs-admin-toast {
+	position: fixed;
+	right: 20px;
+	bottom: 28px;
+	z-index: 100100;
+	max-width: min(360px, calc(100vw - 40px));
+	padding: 12px 18px;
+	border-radius: 4px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	background: var(--cbs-brand, #195a5b);
+	color: var(--cbs-brand-contrast, #fff);
+	font-size: 14px;
+	line-height: 1.4;
+	font-weight: 500;
+	cursor: pointer;
+	opacity: 0;
+	transform: translateY(12px);
+	transition: opacity 0.28s ease, transform 0.28s ease;
+	pointer-events: none;
+}
+
+.cbs-admin-toast.is-visible {
+	opacity: 1;
+	transform: translateY(0);
+	pointer-events: auto;
+}
+
+.cbs-admin-toast:focus {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+@media screen and (max-width: 782px) {
+	.cbs-admin-toast {
+		right: 12px;
+		bottom: 16px;
+		left: 12px;
+		max-width: none;
+	}
+}

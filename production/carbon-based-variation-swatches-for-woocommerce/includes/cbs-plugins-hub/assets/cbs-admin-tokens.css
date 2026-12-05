@@ -1,0 +1,72 @@
+/**
+ * Carbon Based Studio — shared admin brand tokens (hub).
+ *
+ * Loaded on registered branded screens (body.cbs-admin-screen).
+ */
+
+body.cbs-admin-screen {
+	--cbs-brand: #195a5b;
+	--cbs-brand-hover: #134a4b;
+	--cbs-brand-active: #0f3d3e;
+	--cbs-brand-contrast: #fff;
+	--cbs-brand-muted: rgba(255, 255, 255, 0.72);
+	--cbs-brand-tab-track: #134a4b;
+	--cbs-brand-surface: #195a5b10;
+	--cbs-brand-danger: #b00;
+	--cbs-brand-danger-hover: #8a0000;
+	--cbs-brand-accent: #9a7b2f;
+	--cbs-brand-accent-hover: #7d6626;
+	--cbs-sem-success: #196f0c;
+	--cbs-sem-success-bg: #196f0c14;
+	--cbs-sem-warning: #9a7b2f;
+	--cbs-sem-warning-bg: #9a7b2f14;
+	--cbs-sem-danger: #b00;
+	--cbs-sem-danger-hover: #8a0000;
+	--cbs-sem-danger-bg: #bb000014;
+	--cbs-nav-track-height: 44px;
+	--cbs-nav-tab-height: 41px;
+	--cbs-nav-tab-radius: 3px;
+}
+
+.wrap.cbs-admin-wrap {
+	--cbs-brand: #195a5b;
+	--cbs-brand-hover: #134a4b;
+	--cbs-brand-active: #0f3d3e;
+	--cbs-brand-contrast: #fff;
+	--cbs-brand-muted: rgba(255, 255, 255, 0.72);
+	--cbs-brand-tab-track: #134a4b;
+	--cbs-brand-surface: #195a5b10;
+	--cbs-brand-danger: #b00;
+	--cbs-brand-danger-hover: #8a0000;
+	--cbs-brand-accent: #9a7b2f;
+	--cbs-brand-accent-hover: #7d6626;
+	--cbs-sem-success: #196f0c;
+	--cbs-sem-success-bg: #196f0c14;
+	--cbs-sem-warning: #9a7b2f;
+	--cbs-sem-warning-bg: #9a7b2f14;
+	--cbs-sem-danger: #b00;
+	--cbs-sem-danger-hover: #8a0000;
+	--cbs-sem-danger-bg: #bb000014;
+	--cbs-nav-track-height: 44px;
+	--cbs-nav-tab-height: 41px;
+	--cbs-nav-tab-radius: 3px;
+}
+
+body.cbs-settings-screen {
+	--cbs-brand: #195a5b;
+	--cbs-brand-hover: #134a4b;
+	--cbs-brand-active: #0f3d3e;
+	--cbs-brand-contrast: #fff;
+	--cbs-brand-surface: #195a5b10;
+	--cbs-brand-danger: #b00;
+	--cbs-brand-danger-hover: #8a0000;
+	--cbs-brand-accent: #9a7b2f;
+	--cbs-brand-accent-hover: #7d6626;
+	--cbs-sem-success: #196f0c;
+	--cbs-sem-success-bg: #196f0c14;
+	--cbs-sem-warning: #9a7b2f;
+	--cbs-sem-warning-bg: #9a7b2f14;
+	--cbs-sem-danger: #b00;
+	--cbs-sem-danger-hover: #8a0000;
+	--cbs-sem-danger-bg: #bb000014;
+}

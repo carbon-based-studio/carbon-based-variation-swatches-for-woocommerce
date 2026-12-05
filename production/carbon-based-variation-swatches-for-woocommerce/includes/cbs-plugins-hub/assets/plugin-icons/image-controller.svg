@@ -1,0 +1,15 @@
+<svg width="154" height="154" viewBox="0 0 154 154" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g clip-path="url(#clip0_cbsic_dashboard)">
+<rect width="154" height="154" rx="24" fill="#195A5B"/>
+<path d="M128 2C141.255 2 152 12.7452 152 26V128C152 141.255 141.255 152 128 152H26C12.7452 152 2 141.255 2 128V26C2 12.7452 12.7452 2 26 2H128ZM25 9C16.1634 9 9 16.1634 9 25V129C9 137.837 16.1634 145 25 145H129C137.837 145 145 137.837 145 129V25C145 16.1634 137.837 9 129 9H25Z" fill="white"/>
+<path d="M126.781 128H27V26H126.781V128ZM32.9072 32.0723V108.991H121.024V32.0723H32.9072Z" fill="white"/>
+<circle cx="50.8002" cy="50.8002" r="11.3002" fill="white"/>
+<path d="M66.3649 79.3438L84.8501 101.944H47.8798L66.3649 79.3438Z" fill="white"/>
+<path d="M67.6447 101.944L100.266 64.2768L116.588 83.1244V101.944H67.6447Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_cbsic_dashboard">
+<rect width="154" height="154" fill="white"/>
+</clipPath>
+</defs>
+</svg>

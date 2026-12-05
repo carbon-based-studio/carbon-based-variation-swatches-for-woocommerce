@@ -1,0 +1,66 @@
+/**
+ * Carbon Based Studio — primary section nav (teal track) (hub).
+ * Tab strip spec shared with theme cbs-site-nav.css (track height, flex-end tabs, white active bridge).
+ */
+
+.cbs-admin-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	min-height: var(--cbs-nav-track-height, 44px);
+	background: var(--cbs-brand-tab-track);
+	border-bottom: none;
+	padding-top: 0;
+	padding-bottom: 0;
+	line-height: inherit;
+}
+
+.cbs-admin-nav .nav-tab {
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: var(--cbs-nav-tab-height, 41px);
+	margin: 0 4px 0 0;
+	padding: 0 16px;
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: var(--cbs-nav-tab-radius, 3px) var(--cbs-nav-tab-radius, 3px) 0 0;
+	background: transparent;
+	color: var(--cbs-brand-muted);
+	font-weight: 500;
+	line-height: 1.4;
+	box-shadow: none;
+}
+
+.cbs-admin-nav .nav-tab:hover,
+.cbs-admin-nav .nav-tab:focus {
+	background: var(--cbs-brand);
+	color: var(--cbs-brand-contrast);
+	box-shadow: none;
+}
+
+.cbs-admin-nav .nav-tab.nav-tab-active,
+.cbs-admin-nav .nav-tab.nav-tab-active:hover,
+.cbs-admin-nav .nav-tab.nav-tab-active:focus {
+	position: relative;
+	z-index: 2;
+	background: #fff;
+	color: var(--cbs-brand);
+	border-color: #fff;
+	border-bottom-color: #fff;
+	margin-bottom: 0;
+	padding-bottom: 0;
+	box-shadow: none;
+}
+
+.cbs-admin-nav .nav-tab.nav-tab-active::after,
+.cbs-admin-nav .nav-tab.nav-tab-active:hover::after,
+.cbs-admin-nav .nav-tab.nav-tab-active:focus::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -3px;
+	height: 3px;
+	background: #fff;
+}

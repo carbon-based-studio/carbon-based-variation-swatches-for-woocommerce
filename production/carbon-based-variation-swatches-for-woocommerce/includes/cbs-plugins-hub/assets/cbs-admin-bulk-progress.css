@@ -1,0 +1,107 @@
+/**
+ * Carbon Based Studio — bulk / batched admin progress (hub).
+ *
+ * Determinate bar + label spinner while active; inline spinner for quick jobs.
+ */
+
+.cbs-bulk-progress,
+[id$="-progress-wrap"].cbs-bulk-progress {
+	margin: 16px 0;
+	display: none;
+	max-width: 560px;
+}
+
+.cbs-bulk-progress.is-open,
+.cbs-bulk-progress.is-active,
+[id$="-progress-wrap"].cbs-bulk-progress.is-open,
+[id$="-progress-wrap"].cbs-bulk-progress.is-active {
+	display: block;
+}
+
+.cbs-bulk-progress__track,
+.cbs-bulk-progress .cbsam-nz-progress-bar-outer,
+.cbsam-nz-import-progress .cbsam-nz-progress-bar-outer,
+.cbsic-progress-track {
+	background: #e0e0e0;
+	border-radius: 4px;
+	height: 20px;
+	overflow: hidden;
+	width: 100%;
+	max-width: 500px;
+}
+
+.cbs-bulk-progress__fill,
+.cbs-bulk-progress .cbsam-nz-progress-bar-inner,
+.cbsam-nz-import-progress .cbsam-nz-progress-bar-inner,
+.cbsic-progress-bar {
+	background: var(--cbs-brand, #195a5b);
+	height: 100%;
+	width: 0%;
+	border-radius: 4px;
+	transition: width 0.3s ease;
+}
+
+.cbs-bulk-progress__label,
+.cbs-bulk-progress .cbsam-nz-progress-label,
+.cbsam-nz-import-progress .cbsam-nz-progress-label,
+.cbsic-progress-status {
+	margin-top: 6px;
+	font-size: 13px;
+	color: #555;
+}
+
+.cbs-bulk-progress.is-active .cbs-bulk-progress__label::before,
+[id$="-progress-wrap"].cbs-bulk-progress.is-active .cbsam-nz-progress-label::before,
+.cbsam-nz-import-progress.is-active .cbsam-nz-progress-label::before,
+.cbs-bulk-progress.is-active .cbsic-progress-status.cbsic-status-pending::before {
+	content: "";
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-right: 6px;
+	border: 2px solid #c3c4c7;
+	border-top-color: var(--cbs-brand, #195a5b);
+	border-radius: 50%;
+	animation: cbs-bulk-progress-spin 0.8s linear infinite;
+	vertical-align: -2px;
+}
+
+@keyframes cbs-bulk-progress-spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Inline spinner (button row, no progress bar) */
+.cbs-inline-spinner {
+	display: none;
+	width: 12px;
+	height: 12px;
+	border: 2px solid #c3c4c7;
+	border-top-color: var(--cbs-brand, #195a5b);
+	border-radius: 50%;
+	animation: cbs-bulk-progress-spin 0.8s linear infinite;
+	vertical-align: -2px;
+	flex-shrink: 0;
+}
+
+.cbs-inline-spinner.is-active {
+	display: inline-block;
+}
+
+/* Job-done notices: full width of the parent (panel, listings wrap, etc.).
+ * Progress wrap/track stay capped above — do not stretch the bar. */
+.cbs-bulk-progress__result {
+	display: none;
+	margin: 12px 0;
+	width: 100%;
+	max-width: none;
+	box-sizing: border-box;
+}
+
+.cbs-bulk-progress__result.is-visible {
+	display: block;
+}

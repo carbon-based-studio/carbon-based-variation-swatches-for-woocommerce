@@ -1,0 +1,13 @@
+name: PHPStan
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  phpstan:
+    uses: carbon-based-studio/github-workflows/.github/workflows/phpstan.yml@main
+    with:
+      phpstan-memory-limit: '2G'

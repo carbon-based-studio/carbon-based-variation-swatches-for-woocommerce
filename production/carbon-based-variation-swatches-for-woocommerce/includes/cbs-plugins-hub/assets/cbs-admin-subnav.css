@@ -1,0 +1,64 @@
+/**
+ * Carbon Based Studio — secondary settings sub-nav (white track) (hub).
+ */
+
+.cbs-admin-subnav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	background: #fff;
+	border-bottom: 2px solid var(--cbs-brand);
+	padding-top: 20px;
+	padding-bottom: 0;
+	line-height: inherit;
+}
+
+/* Keep teal rule visible above the settings shell / notice band (stacking). */
+body.cbs-admin-screen--subnav .cbs-admin-wrap .cbs-admin-subnav {
+	position: relative;
+	z-index: 2;
+}
+
+.cbs-admin-subnav .nav-tab {
+	position: relative;
+	margin: 0 4px -2px 0;
+	padding: 8px 12px 10px;
+	border: 2px solid transparent;
+	border-bottom: none;
+	border-radius: 4px 4px 0 0;
+	background: transparent;
+	color: #50575e;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.4;
+	box-sizing: border-box;
+	box-shadow: none;
+}
+
+.cbs-admin-subnav .nav-tab:hover,
+.cbs-admin-subnav .nav-tab:focus {
+	background: transparent;
+	color: var(--cbs-brand);
+	box-shadow: none;
+}
+
+.cbs-admin-subnav .nav-tab.nav-tab-active,
+.cbs-admin-subnav .nav-tab.nav-tab-active:hover,
+.cbs-admin-subnav .nav-tab.nav-tab-active:focus {
+	background: #fff;
+	color: var(--cbs-brand);
+	border-color: var(--cbs-brand);
+	box-shadow: none;
+}
+
+.cbs-admin-subnav .nav-tab.nav-tab-active::after,
+.cbs-admin-subnav .nav-tab.nav-tab-active:hover::after,
+.cbs-admin-subnav .nav-tab.nav-tab-active:focus::after {
+	content: "";
+	position: absolute;
+	left: -2px;
+	right: -2px;
+	bottom: -2px;
+	height: 2px;
+	background: #fff;
+}

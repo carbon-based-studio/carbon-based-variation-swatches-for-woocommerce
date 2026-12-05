@@ -1,0 +1,14 @@
+name: Plugin Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  plugin-check:
+    uses: carbon-based-studio/github-workflows/.github/workflows/plugin-check.yml@main
+    with:
+      plugin-dir: production/carbon-based-variation-swatches-for-woocommerce
+      plugin-slug: carbon-based-variation-swatches-for-woocommerce

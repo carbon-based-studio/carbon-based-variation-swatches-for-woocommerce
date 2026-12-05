@@ -1,0 +1,17 @@
+name: Compatibility
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '0 18 * * 1'
+  workflow_dispatch:
+
+jobs:
+  compatibility:
+    uses: carbon-based-studio/github-workflows/.github/workflows/compatibility.yml@main
+    with:
+      plugin-dir: production/carbon-based-variation-swatches-for-woocommerce
+      needs-woocommerce: true

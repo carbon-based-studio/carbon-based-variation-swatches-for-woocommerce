@@ -1,0 +1,132 @@
+/**
+ * Variation Swatches — settings feature styles (shell from hub).
+ * Column layout matches Carbon Based AJAX Add to Cart / Menu Search.
+ */
+
+.cbs-vs-settings-shell,
+.cbs-admin-settings-shell.cbs-vs-settings-shell {
+	background: #fff;
+	border: none;
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+
+.cbs-vs-settings-shell p.submit {
+	margin: 16px 0;
+	padding: 0;
+}
+
+.cbs-vs-tab {
+	display: none;
+}
+
+.cbs-vs-tab.cbs-vs-tab-active {
+	display: block;
+}
+
+.cbs-vs-panel {
+	background: #f6f7f7;
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 12px;
+	margin-bottom: 12px;
+	box-sizing: border-box;
+	width: 100%;
+	overflow: visible;
+}
+
+.cbs-vs-panel > :first-child {
+	margin-top: 0;
+}
+
+.cbs-vs-panel__title {
+	margin: 0 0 12px;
+	font-size: 14px;
+}
+
+.cbs-vs-settings-rows {
+	--cbs-vs-settings-label-col: 240px;
+	--cbs-vs-settings-col-gap: 20px;
+	--cbs-vs-settings-control-max: 480px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	max-width: 960px;
+}
+
+.cbs-vs-setting-row {
+	display: grid;
+	grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+	gap: 12px 20px;
+	align-items: start;
+}
+
+.wrap.cbs-vs-admin-wrap .cbs-vs-setting-row:not(.cbs-vs-setting-row--full-help):not(:has(.cbs-vs-setting-row__label .description)) {
+	align-items: stretch;
+}
+
+.wrap.cbs-vs-admin-wrap .cbs-vs-setting-row:not(.cbs-vs-setting-row--full-help):not(:has(.cbs-vs-setting-row__label .description)) .cbs-vs-setting-row__label,
+.wrap.cbs-vs-admin-wrap .cbs-vs-setting-row:not(.cbs-vs-setting-row--full-help):not(:has(.cbs-vs-setting-row__label .description)) .cbs-vs-setting-row__control {
+	display: flex;
+	align-items: center;
+}
+
+.cbs-vs-setting-row--full-help {
+	align-items: center;
+}
+
+.cbs-vs-setting-row--full-help .cbs-vs-setting-row__help {
+	grid-column: 1 / -1;
+}
+
+.cbs-vs-setting-row--full-help .cbs-vs-setting-row__help .description {
+	margin: 0;
+	font-size: 12px;
+	color: #646970;
+	font-weight: normal;
+}
+
+.cbs-vs-tab > .cbs-vs-panel:last-child,
+.cbs-vs-tab > .cbs-admin-disclosure:last-child {
+	margin-bottom: 0;
+}
+
+.wrap.cbs-vs-admin-wrap .cbs-vs-setting-row:has(.cbs-vs-setting-row__label .description) {
+	align-items: start;
+}
+
+.wrap.cbs-vs-admin-wrap .cbs-vs-setting-row--checkbox .cbs-vs-setting-row__control input[type="checkbox"] {
+	margin-top: 2px;
+}
+
+.cbs-vs-setting-row__label .description {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: #646970;
+	font-weight: normal;
+}
+
+.cbs-vs-setting-row__control .cbs-vs-field-input,
+.cbs-vs-setting-row__control select.cbs-vs-field-input {
+	max-width: var(--cbs-vs-settings-control-max);
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.cbs-vs-setting-row__control .wp-picker-container {
+	position: relative;
+	display: inline-block;
+	vertical-align: top;
+}
+
+.cbs-vs-setting-row__control .wp-picker-holder {
+	position: absolute;
+	left: 0;
+	z-index: 100;
+}
+
+@media screen and (max-width: 782px) {
+	.cbs-vs-setting-row {
+		grid-template-columns: 1fr;
+	}
+}

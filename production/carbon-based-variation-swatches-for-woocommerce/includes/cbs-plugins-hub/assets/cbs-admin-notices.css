@@ -1,0 +1,68 @@
+/**
+ * Carbon Based Studio — branded admin notices (hub).
+ *
+ * Only notices marked .cbs-admin-plugin-notice (plugin-owned) are recoloured.
+ * Third-party notices (Cloudflare, etc.) keep WordPress default styling.
+ */
+
+.cbs-admin-wrap .notice.cbs-admin-plugin-notice {
+	border-radius: 3px;
+	box-shadow: none;
+}
+
+.cbs-admin-wrap .notice.cbs-admin-plugin-notice.notice-warning {
+	background: var(--cbs-brand-surface);
+	border: 1px solid var(--cbs-brand);
+	border-left-width: 4px;
+}
+
+.cbs-admin-wrap .notice.cbs-admin-plugin-notice.notice-info {
+	background: #f0f6fc;
+	border: 1px solid #72aee6;
+	border-left-width: 4px;
+}
+
+.cbs-admin-wrap .notice.cbs-admin-plugin-notice.notice-success {
+	background: var(--cbs-brand-surface);
+	border: 1px solid var(--cbs-brand);
+	border-left: 4px solid var(--cbs-sem-success);
+}
+
+.cbs-admin-wrap .notice.cbs-admin-plugin-notice.notice-error {
+	background: var(--cbs-sem-danger-bg, #bb000014);
+	border: 1px solid var(--cbs-sem-danger, #b00);
+	border-left: 4px solid var(--cbs-sem-danger, #b00);
+}
+
+/*
+ * Settings notices sit inside the padded settings shell, so they already match panel width.
+ * Band wrapper keeps vertical margin 0; spacing is 20px above the notice only (shell/panel
+ * padding supplies the gap below — do not add a matching bottom margin).
+ */
+body.cbs-admin-screen--subnav .cbs-admin-wrap > .cbs-admin-settings-notices.cbs-admin-plugin-notices {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* Settings: plugin notices on white track only when present (keeps sub-nav border visible when empty). */
+body.cbs-admin-screen--subnav .cbs-admin-wrap .cbs-admin-settings-notices:has(.notice.cbs-admin-plugin-notice),
+body.cbs-admin-screen--subnav .cbs-admin-wrap .cbs-admin-settings-notices:has(div.updated.cbs-admin-plugin-notice),
+body.cbs-admin-screen--subnav .cbs-admin-wrap .cbs-admin-settings-notices:has(div.error.cbs-admin-plugin-notice) {
+	background: #fff;
+}
+
+/* Plugin bands: inline notices must still read as full-width banners (do not use core .inline padding — it breaks dismiss alignment). */
+.cbs-admin-plugin-notices .notice.inline {
+	display: block;
+	margin: 20px 0 0;
+	padding: 8px 12px;
+}
+
+.cbs-admin-plugin-notices .notice.inline.is-dismissible {
+	padding-right: 38px;
+}
+
+.cbs-admin-plugin-notices .notice.is-dismissible .notice-dismiss {
+	top: 50%;
+	transform: translateY(-50%);
+}

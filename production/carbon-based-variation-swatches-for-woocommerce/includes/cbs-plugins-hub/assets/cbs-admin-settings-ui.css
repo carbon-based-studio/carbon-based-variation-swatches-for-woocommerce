@@ -1,0 +1,170 @@
+/**
+ * Carbon Based Studio — settings disclosures and tab panels.
+ * Loaded on branded admin screens (body.cbs-admin-screen).
+ */
+
+.cbs-admin-wrap .cbs-admin-disclosure {
+	margin: 0 0 12px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #f6f7f7;
+	padding: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: 600;
+	margin: 0;
+	padding: 10px 12px;
+	list-style: none;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-summary::-webkit-details-marker,
+.cbs-admin-wrap .cbs-admin-disclosure-summary::marker {
+	display: none;
+	content: '';
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-summary__label {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-summary__toggle {
+	flex: 0 0 auto;
+	width: 1.25em;
+	text-align: center;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+	color: #646970;
+	pointer-events: none;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-summary__toggle::before {
+	content: '+';
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure[open] .cbs-admin-disclosure-summary {
+	border-bottom: 1px solid #e0e0e0;
+	margin-bottom: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure[open] .cbs-admin-disclosure-summary__toggle::before {
+	content: '\2212';
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner {
+	padding: 12px;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner > :first-child {
+	margin-top: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner > :last-child {
+	margin-bottom: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner > :last-child > :last-child {
+	margin-bottom: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner > p:last-child,
+.cbs-admin-wrap .cbs-admin-disclosure-inner p.submit:last-child {
+	margin-bottom: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner .form-table > tbody > tr:last-child > th,
+.cbs-admin-wrap .cbs-admin-disclosure-inner .form-table > tbody > tr:last-child > td {
+	padding-bottom: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner > p:has(+ .cbs-bulk-progress) {
+	margin-bottom: 12px;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner > .cbs-bulk-progress {
+	margin-bottom: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure-inner .description {
+	margin-bottom: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure--warning,
+.cbs-admin-wrap [class*="-disclosure-details--warning"] {
+	background: var(--cbs-brand-surface);
+	border-color: var(--cbs-brand);
+	border-left: 4px solid var(--cbs-brand);
+}
+
+.cbs-admin-wrap .cbs-admin-disclosure--warning[open],
+.cbs-admin-wrap [class*="-disclosure-details--warning"][open] {
+	background: var(--cbs-brand-surface);
+}
+
+/* List-table pagination: WordPress pager unchanged; Per page is a sibling on the far right. */
+.cbs-admin-wrap .cbs-admin-list-pagination-form {
+	display: inline-flex;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+}
+
+.cbs-admin-wrap .tablenav-pages {
+	display: block;
+	float: none;
+	margin: 0;
+	height: auto;
+}
+
+.cbs-admin-wrap .tablenav-pages .displaying-num {
+	display: inline-block;
+	margin: 0 7px 0 0;
+	white-space: nowrap;
+	vertical-align: baseline;
+}
+
+.cbs-admin-wrap .tablenav-pages.one-page .displaying-num {
+	margin: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-list-per-page {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.cbs-admin-wrap .cbs-admin-list-per-page label {
+	margin: 0;
+}
+
+.cbs-admin-wrap .cbs-admin-list-per-page__select {
+	vertical-align: middle;
+}
+
+/* WP `.wp-core-ui .tablenav select` uses margin-right: 6px for bulk-action dropdowns. */
+.wp-core-ui .cbs-admin-wrap .tablenav select.cbs-admin-list-per-page__select {
+	float: none;
+	margin-right: 0;
+}
+
+/* Keep WordPress core pager spacing (inline whitespace between « ‹ › »). Do not flex this. */
+.cbs-admin-wrap .tablenav-pages .pagination-links {
+	display: inline;
+	margin: 0;
+	white-space: nowrap;
+	vertical-align: baseline;
+}
+
+.cbs-admin-wrap .tablenav-pages.one-page .pagination-links {
+	display: none;
+}

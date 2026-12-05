@@ -1,0 +1,66 @@
+/**
+ * Carbon Based Studio — branded page header (hub).
+ */
+
+.cbs-admin-page-header,
+.cbs-admin-screen-header__bar {
+	background: var(--cbs-brand);
+	min-height: 100px;
+	display: flex;
+	align-items: center;
+	margin-bottom: 0;
+}
+
+.cbs-admin-page-header__inner,
+.cbs-admin-screen-header__inner {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 10px 0;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.cbs-admin-page-header__title-wrap {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.cbs-admin-page-header__aside {
+	flex: 0 0 auto;
+	margin-left: auto;
+	align-self: center;
+}
+
+.cbs-admin-page-header__logo,
+.cbs-admin-screen-header__logo {
+	display: block;
+	width: 48px;
+	height: 48px;
+	flex-shrink: 0;
+}
+
+.wrap.cbs-admin-wrap .cbs-admin-page-header h1.cbs-admin-page-header__title,
+.cbs-admin-screen-header__title {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 23px;
+	line-height: 1.25;
+	color: var(--cbs-brand-contrast);
+	font-weight: 400;
+}
+
+.cbs-admin-page-header__product,
+.cbs-admin-screen-header__product {
+	font-weight: 300;
+}
+
+.cbs-admin-page-header__version,
+.cbs-admin-screen-header__version {
+	font-size: 13px;
+	color: var(--cbs-brand-muted);
+}

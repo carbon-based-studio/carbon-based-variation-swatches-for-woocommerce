@@ -1,0 +1,99 @@
+/**
+ * Carbon Based Studio — shared admin button branding (hub).
+ *
+ * body.cbs-admin-screen — registered branded app/settings pages.
+ * body.cbs-settings-screen — also set when hub save toast is active.
+ *
+ * Custom / row-action colours: opt out with any of (no hub update per plugin):
+ *   .cbs-btn-custom
+ *   .cbs-row-btn  or  [class*="-row-btn"]     e.g. cbsam-nz-row-btn, cbsam-ebay-au-row-btn
+ *   [class*="-btn-"] on action buttons         e.g. {prefix}-btn-prepare, -btn-verify
+ * Hub still applies to shared semantic classes below (cbs-btn-secondary, cbs-btn-danger, …).
+ */
+
+/* Opt-out: plugin-owned button colours (see file header). */
+body.cbs-admin-screen .wrap .button:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]),
+body.cbs-settings-screen .wrap .button:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]) {
+	border-radius: 4px;
+}
+
+/* Primary */
+body.cbs-admin-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]),
+body.cbs-settings-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]) {
+	background: var(--cbs-brand);
+	border-color: var(--cbs-brand);
+	color: var(--cbs-brand-contrast);
+}
+
+body.cbs-admin-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):hover,
+body.cbs-admin-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):focus,
+body.cbs-settings-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):hover,
+body.cbs-settings-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):focus {
+	background: var(--cbs-brand-hover);
+	border-color: var(--cbs-brand-hover);
+	color: var(--cbs-brand-contrast);
+}
+
+body.cbs-admin-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):active,
+body.cbs-settings-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):active {
+	background: var(--cbs-brand-active);
+	border-color: var(--cbs-brand-active);
+}
+
+body.cbs-admin-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"])[disabled],
+body.cbs-admin-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):disabled,
+body.cbs-settings-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"])[disabled],
+body.cbs-settings-screen .wrap .button.button-primary:not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):disabled {
+	background: var(--cbs-brand) !important;
+	border-color: var(--cbs-brand) !important;
+	color: var(--cbs-brand-contrast) !important;
+	opacity: 0.55;
+}
+
+/* Secondary — hub-owned semantic classes (suffix -btn-secondary; overrides [class*="-btn-"] opt-out). */
+body.cbs-admin-screen .wrap .button.button-secondary,
+body.cbs-admin-screen .wrap .button[class*="-btn-secondary"],
+body.cbs-settings-screen .wrap .button.button-secondary,
+body.cbs-settings-screen .wrap .button[class*="-btn-secondary"],
+body.cbs-admin-screen .wrap .button:not(.button-primary):not(.button-link):not(.cbs-btn-danger):not(.cbsic-btn-danger):not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]),
+body.cbs-settings-screen .wrap .button:not(.button-primary):not(.button-link):not(.cbs-btn-danger):not(.cbsic-btn-danger):not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]) {
+	color: var(--cbs-brand);
+	border-color: var(--cbs-brand);
+	background: var(--cbs-brand-contrast);
+	border-radius: 4px;
+}
+
+body.cbs-admin-screen .wrap .button.button-secondary:hover,
+body.cbs-admin-screen .wrap .button.button-secondary:focus,
+body.cbs-admin-screen .wrap .button[class*="-btn-secondary"]:hover,
+body.cbs-admin-screen .wrap .button[class*="-btn-secondary"]:focus,
+body.cbs-settings-screen .wrap .button.button-secondary:hover,
+body.cbs-settings-screen .wrap .button.button-secondary:focus,
+body.cbs-settings-screen .wrap .button[class*="-btn-secondary"]:hover,
+body.cbs-settings-screen .wrap .button[class*="-btn-secondary"]:focus,
+body.cbs-admin-screen .wrap .button:not(.button-primary):not(.button-link):not(.cbs-btn-danger):not(.cbsic-btn-danger):not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):hover,
+body.cbs-admin-screen .wrap .button:not(.button-primary):not(.button-link):not(.cbs-btn-danger):not(.cbsic-btn-danger):not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):focus,
+body.cbs-settings-screen .wrap .button:not(.button-primary):not(.button-link):not(.cbs-btn-danger):not(.cbsic-btn-danger):not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):hover,
+body.cbs-settings-screen .wrap .button:not(.button-primary):not(.button-link):not(.cbs-btn-danger):not(.cbsic-btn-danger):not(.cbs-btn-custom):not(.cbs-row-btn):not([class*="-row-btn"]):not([class*="-btn-"]):focus {
+	color: var(--cbs-brand);
+	border-color: var(--cbs-brand);
+	background: var(--cbs-brand-surface);
+}
+
+/* Danger — hub-owned semantic classes (suffix -btn-danger; not row-action delete buttons). */
+body.cbs-admin-screen .wrap .button[class*="-btn-danger"],
+body.cbs-settings-screen .wrap .button[class*="-btn-danger"] {
+	color: var(--cbs-brand);
+	border-color: var(--cbs-brand);
+	background: var(--cbs-brand-contrast);
+	border-radius: 4px;
+}
+
+body.cbs-admin-screen .wrap .button[class*="-btn-danger"]:hover,
+body.cbs-admin-screen .wrap .button[class*="-btn-danger"]:focus,
+body.cbs-settings-screen .wrap .button[class*="-btn-danger"]:hover,
+body.cbs-settings-screen .wrap .button[class*="-btn-danger"]:focus {
+	color: var(--cbs-brand-danger-hover);
+	border-color: var(--cbs-brand-danger-hover);
+	background: var(--cbs-brand-surface);
+}

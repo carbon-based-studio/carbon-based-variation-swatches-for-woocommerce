@@ -1,0 +1,11 @@
+name: PHPUnit
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  phpunit:
+    uses: carbon-based-studio/github-workflows/.github/workflows/phpunit.yml@main

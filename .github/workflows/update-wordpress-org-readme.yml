@@ -1,0 +1,54 @@
+name: Update WordPress.org readme
+
+on:
+  workflow_dispatch:
+
+jobs:
+  readme:
+    name: Update trunk and stable tag readme
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update trunk and stable tag readme
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -y
+          sudo apt-get install -y subversion
+          src="production/carbon-based-variation-swatches-for-woocommerce/readme.txt"
+          stable="$(grep -m 1 '^Stable tag:' "$src" | awk '{print $NF}' | tr -d '\r')"
+          test -n "$stable"
+          grep -q 'manage your eBay Australia listings' "$src"
+          grep -q '^= More from Carbon Based Studio =$' "$src"
+          if ! grep -q '^== Frequently Asked Questions ==$' "$src"; then
+            echo "Refusing to publish a readme without the FAQ section."
+            exit 1
+          fi
+          if ! grep -q '^== Screenshots ==$' "$src"; then
+            echo "Refusing to publish a readme without the Screenshots section."
+            exit 1
+          fi
+          slug="carbon-based-variation-swatches-for-woocommerce"
+          svn checkout --depth immediates "https://plugins.svn.wordpress.org/${slug}/" svn-wp
+          svn update --set-depth infinity svn-wp/trunk
+          svn update --set-depth infinity "svn-wp/tags/${stable}"
+          cp "$src" svn-wp/trunk/readme.txt
+          cp "$src" "svn-wp/tags/${stable}/readme.txt"
+          php_name="${slug}.php"
+          wc="$(grep -m 1 '^WC tested up to:' "$src" | awk '{print $NF}' | tr -d '\r')"
+          test -n "$wc"
+          for copy in "svn-wp/trunk/${php_name}" "svn-wp/tags/${stable}/${php_name}"; do
+            test -f "$copy"
+            grep -q 'WC tested up to:' "$copy"
+            sed -i -E "s/WC tested up to:.*/WC tested up to: ${wc}/" "$copy"
+          done
+          svn status svn-wp
+          svn commit svn-wp/trunk/readme.txt "svn-wp/tags/${stable}/readme.txt" \
+            "svn-wp/trunk/${php_name}" "svn-wp/tags/${stable}/${php_name}" \
+            -m "Declare WooCommerce ${wc} compatibility on the current version." \
+            --no-auth-cache --non-interactive \
+            --username "$SVN_USERNAME" --password "$SVN_PASSWORD"

@@ -1,0 +1,129 @@
+.cbs-license-settings__notice {
+	margin: 0;
+}
+
+.cbs-license-settings__status-text {
+	font-weight: 600;
+}
+
+.cbs-license-settings__status-text--active {
+	color: var(--cbs-sem-success, #196f0c);
+}
+
+.cbs-license-settings__status-text--expired {
+	color: var(--cbs-sem-warning, #9a7b2f);
+}
+
+.cbs-license-settings__status-text--revoked,
+.cbs-license-settings__status-text--invalid {
+	color: var(--cbs-sem-danger, #b00);
+}
+
+.cbs-license-settings__status-text--unknown {
+	color: #646970;
+}
+
+.cbs-license-settings__renew {
+	margin: 0.5em 0 0;
+}
+
+.cbs-license-settings__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+}
+
+.cbs-license-settings__actions .button {
+	margin: 0;
+}
+
+/*
+ * Licence rows. Beats plugin settings-form rules (Auction Manager's
+ * margin-bottom: 14px on every .form-table row) so the last row does not
+ * add space under Check for updates. 12px between rows, 240px label,
+ * 20px between label and control. WordPress .form-table cell padding is cleared.
+ */
+form.cbs-license-settings .cbs-license-settings__form-table {
+	margin: 0;
+}
+
+form.cbs-license-settings .cbs-license-settings__form-table > tbody {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+form.cbs-license-settings .cbs-license-settings__form-table > tbody > tr {
+	display: grid;
+	grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+	gap: 12px 20px;
+	align-items: center;
+	margin: 0;
+}
+
+form.cbs-license-settings .cbs-license-settings__form-table > tbody > tr:last-child {
+	margin-bottom: 0;
+}
+
+form.cbs-license-settings .cbs-license-settings__form-table > tbody > tr > th {
+	padding: 0;
+	width: auto;
+	font-weight: 600;
+	vertical-align: middle;
+}
+
+form.cbs-license-settings .cbs-license-settings__form-table > tbody > tr > td {
+	padding: 0;
+	margin: 0;
+	vertical-align: middle;
+}
+
+@media screen and (max-width: 782px) {
+	form.cbs-license-settings .cbs-license-settings__form-table > tbody > tr {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Space between Licence key table and Save / Remove. */
+.cbs-license-settings__actions--licence {
+	margin-top: 14px;
+}
+
+.cbs-license-settings__version {
+	font-size: inherit;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.cbs-license-settings__check-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em 0.75em;
+}
+
+/*
+ * JS mounts the update button here. Whitespace inside the div makes :empty fail,
+ * so a keyless panel still kept margin-top. Hide until a button or note is present.
+ */
+.cbs-license-settings__update-actions:not(:has(.button, .description)) {
+	display: none;
+	margin: 0;
+}
+
+.cbs-license-settings__update-actions:has(.button, .description) {
+	margin-top: 14px;
+}
+
+.cbs-license-update-notice__text {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+}
+
+.cbs-license-update-notice__text .cbs-inline-spinner {
+	flex-shrink: 0;
+}

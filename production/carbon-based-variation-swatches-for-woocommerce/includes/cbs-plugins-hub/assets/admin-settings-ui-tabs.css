@@ -1,0 +1,7 @@
+/* Base tab visibility; per-tab selectors are added with wp_add_inline_style(). */
+.cbs-admin-wrap .cbs-admin-tab {
+	display: none;
+}
+.cbs-admin-wrap .cbs-admin-tab.cbs-admin-tab-active {
+	display: block;
+}

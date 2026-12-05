@@ -1,0 +1,153 @@
+/**
+ * Carbon Based Studio — admin wrap shell + notice anchor spacing (hub).
+ */
+
+/* Branded screens: white wp-admin canvas (dashboard + plugin settings). */
+body.cbs-admin-screen #wpwrap,
+body.cbs-admin-screen #wpcontent,
+body.cbs-admin-screen #wpbody,
+body.cbs-admin-screen #wpbody-content,
+body.cbs-admin-screen #wpfooter {
+	background: #fff;
+}
+
+body.cbs-admin-screen #wpbody {
+	min-height: calc(100vh - var(--wp-admin--admin-bar--height, 32px));
+}
+
+@media screen and (max-width: 782px) {
+	body.cbs-admin-screen #wpbody {
+		min-height: calc(100vh - 46px);
+	}
+}
+
+.wrap.cbs-admin-wrap {
+	box-sizing: border-box;
+	margin: 0;
+	padding-right: 20px;
+}
+
+@media screen and (max-width: 782px) {
+	.wrap.cbs-admin-wrap {
+		padding-right: 10px;
+	}
+}
+
+.cbs-admin-screen-header {
+	margin-bottom: 0;
+}
+
+/* Relocation anchor: core moves div.notice|updated|error here (above branded header). */
+.cbs-admin-wrap > .wp-header-end {
+	display: block;
+	margin: 0;
+	padding: 0;
+	height: 0;
+	overflow: visible;
+}
+
+.cbs-admin-wrap > .wp-header-end + .notice,
+.cbs-admin-wrap > .wp-header-end + div.updated,
+.cbs-admin-wrap > .wp-header-end + div.error {
+	margin: 12px 0;
+}
+
+/* Plugin-only notice bands (class "inline" — excluded from core relocation).
+ * Do not put vertical margin on the wrapper: whitespace inside the band
+ * means :empty never matches, so a 16px gap appeared on every tab.
+ * Hide the band unless it contains a notice; spacing lives on the notices. */
+.cbs-admin-wrap > .cbs-admin-plugin-notices {
+	margin: 0;
+}
+
+.cbs-admin-plugin-notices:not(:has(.notice, div.updated, div.error)) {
+	display: none;
+	margin: 0;
+	padding: 0;
+}
+
+.cbs-admin-plugin-notices > .notice,
+.cbs-admin-plugin-notices > div.updated,
+.cbs-admin-plugin-notices > div.error {
+	margin: 20px 0 0;
+}
+
+.cbs-admin-wrap > .notice,
+.cbs-admin-wrap > div.updated,
+.cbs-admin-wrap > div.error {
+	box-sizing: border-box;
+	width: auto;
+	margin: 12px 0;
+}
+
+@media screen and (max-width: 782px) {
+	.cbs-admin-wrap > .notice,
+	.cbs-admin-wrap > div.updated,
+	.cbs-admin-wrap > div.error {
+		margin: 12px 0;
+	}
+}
+
+/* Full-bleed header + primary nav + settings sub-nav. */
+.cbs-admin-wrap .cbs-admin-page-header,
+.cbs-admin-wrap .cbs-admin-nav,
+.cbs-admin-wrap .cbs-admin-subnav,
+.cbs-admin-wrap .cbs-admin-screen-header__bar,
+.cbs-admin-wrap .cbs-admin-screen-header .cbs-admin-nav {
+	box-sizing: border-box;
+	margin-left: -20px;
+	margin-right: -20px;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+@media screen and (max-width: 782px) {
+	.cbs-admin-wrap .cbs-admin-page-header,
+	.cbs-admin-wrap .cbs-admin-nav,
+	.cbs-admin-wrap .cbs-admin-subnav,
+	.cbs-admin-wrap .cbs-admin-screen-header__bar,
+	.cbs-admin-wrap .cbs-admin-screen-header .cbs-admin-nav {
+		margin-left: -10px;
+		margin-right: -10px;
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+}
+
+/* Settings: white shell full-bleed with content gutter. */
+body.cbs-admin-screen--subnav .cbs-admin-wrap .cbs-admin-settings-shell {
+	box-sizing: border-box;
+	margin-left: -20px;
+	margin-right: -20px;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+@media screen and (max-width: 782px) {
+	body.cbs-admin-screen--subnav .cbs-admin-wrap .cbs-admin-settings-shell {
+		margin-left: -10px;
+		margin-right: -10px;
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+}
+
+/* Single-page settings / dashboard: primary nav + content shell (no secondary subnav). */
+body.cbs-admin-screen:not(.cbs-admin-screen--subnav) .cbs-admin-wrap .cbs-admin-settings-shell,
+body.cbs-admin-screen:not(.cbs-admin-screen--subnav) .cbs-admin-wrap .cbs-admin-app-shell {
+	box-sizing: border-box;
+	margin-left: -20px;
+	margin-right: -20px;
+	padding-left: 20px;
+	padding-right: 20px;
+}
+
+@media screen and (max-width: 782px) {
+	body.cbs-admin-screen:not(.cbs-admin-screen--subnav) .cbs-admin-wrap .cbs-admin-settings-shell,
+	body.cbs-admin-screen:not(.cbs-admin-screen--subnav) .cbs-admin-wrap .cbs-admin-app-shell {
+		margin-left: -10px;
+		margin-right: -10px;
+		padding-left: 10px;
+		padding-right: 10px;
+	}
+}

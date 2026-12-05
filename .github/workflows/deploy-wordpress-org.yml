@@ -1,0 +1,44 @@
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to deploy, such as v1.0.0
+        required: true
+        type: string
+      dry-run:
+        description: Prepare the SVN commit without sending it
+        required: true
+        type: boolean
+        default: true
+
+jobs:
+  deploy:
+    name: Deploy to WordPress.org
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve tag
+        id: deploy
+        env:
+          DEPLOY_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.tag }}
+        run: |
+          echo "ref=${DEPLOY_TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${DEPLOY_TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.deploy.outputs.ref }}
+
+      - name: WordPress.org plugin deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run || false }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          BUILD_DIR: production/carbon-based-variation-swatches-for-woocommerce
+          VERSION: ${{ steps.deploy.outputs.version }}

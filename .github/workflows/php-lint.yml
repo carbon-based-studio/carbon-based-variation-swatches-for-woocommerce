@@ -1,0 +1,11 @@
+name: PHP Lint
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  php-lint:
+    uses: carbon-based-studio/github-workflows/.github/workflows/php-lint.yml@main

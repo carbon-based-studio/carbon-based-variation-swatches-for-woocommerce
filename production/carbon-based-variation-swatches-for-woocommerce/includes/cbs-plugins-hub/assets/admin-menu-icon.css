@@ -1,0 +1,41 @@
+/**
+ * Carbon Based parent menu icon — mask + currentColor (inherits WP admin menu colours).
+ *
+ * Register the menu with a dashicons-* slug (not a data: image) so core does not add
+ * menu-icon-generic and an <img> placeholder. Only this ::before is painted.
+ */
+#adminmenu #toplevel_page_carbon-based-plugins .wp-menu-image {
+	background: none !important;
+	background-image: none !important;
+}
+
+#adminmenu #toplevel_page_carbon-based-plugins .wp-menu-image img {
+	display: none !important;
+}
+
+#adminmenu #toplevel_page_carbon-based-plugins div.wp-menu-image::before {
+	content: "" !important;
+	display: block;
+	float: left;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	padding: 7px 8px;
+	font: 0/0 sans-serif !important;
+	background-color: currentColor;
+	mask-image: var(--cbs-menu-icon-mask);
+	mask-repeat: no-repeat;
+	mask-position: center;
+	mask-size: 20px 20px;
+	-webkit-mask-image: var(--cbs-menu-icon-mask);
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	-webkit-mask-size: 20px 20px;
+}
+
+/* Collapsed (folded) admin menu */
+.folded #adminmenu #toplevel_page_carbon-based-plugins div.wp-menu-image::before {
+	padding: 7px 0;
+	margin: 0 auto;
+	float: none;
+}
