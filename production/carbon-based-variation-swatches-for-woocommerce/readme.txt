@@ -1,7 +1,7 @@
 === Carbon Based Variation Swatches for WooCommerce ===
 Contributors: carbonbasedstudio
 Requires at least: 6.0
-Tested up to: 6.9
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 Updated: 2026-12-05
