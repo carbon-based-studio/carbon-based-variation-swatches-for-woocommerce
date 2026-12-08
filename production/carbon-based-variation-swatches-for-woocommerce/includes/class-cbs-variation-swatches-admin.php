@@ -264,7 +264,9 @@ final class CBS_Variation_Swatches_Admin {
 		if ( ! $full_help && $description !== '' ) {
 			echo '<p class="description">' . esc_html( $description ) . '</p>';
 		}
-		echo '</div><div class="cbs-vs-setting-row__control">' . $control_html . '</div>';
+		echo '</div><div class="cbs-vs-setting-row__control">';
+		echo wp_kses_post( $control_html );
+		echo '</div>';
 		if ( $full_help && $description !== '' ) {
 			echo '<div class="cbs-vs-setting-row__help"><p class="description">' . esc_html( $description ) . '</p></div>';
 		}
