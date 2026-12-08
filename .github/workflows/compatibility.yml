@@ -1,3 +1,4 @@
+# Public repo: inlined from carbon-based-studio/github-workflows (private reusable workflows are not callable from public callers).
 name: Compatibility
 
 on:
@@ -9,9 +10,132 @@ on:
     - cron: '0 18 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   compatibility:
-    uses: carbon-based-studio/github-workflows/.github/workflows/compatibility.yml@main
-    with:
-      plugin-dir: production/carbon-based-variation-swatches-for-woocommerce
-      needs-woocommerce: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        wordpress:
+          - latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Setup wp-env
+        env:
+          BUILD_DIR: production/carbon-based-variation-swatches-for-woocommerce
+        run: |
+          PLUGIN_DIR=$(realpath "$BUILD_DIR")
+          PLUGIN_SLUG=$(basename "$PLUGIN_DIR")
+          echo "PLUGIN_DIR=$PLUGIN_DIR" >> "$GITHUB_ENV"
+          echo "PLUGIN_SLUG=$PLUGIN_SLUG" >> "$GITHUB_ENV"
+
+          cat > .wp-env.json <<EOF
+          {
+            "core": null,
+            "port": 8880,
+            "testsEnvironment": false,
+            "config": {
+              "WP_DEBUG": true,
+              "WP_DEBUG_LOG": true,
+              "WP_DEBUG_DISPLAY": false
+            },
+            "mappings": { "wp-content/plugins/${PLUGIN_SLUG}": "${PLUGIN_DIR}" }
+          }
+          EOF
+
+          npm -g --no-fund i @wordpress/env@11.7.0
+
+      - name: Start wp-env
+        id: start
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          shell: bash
+          command: wp-env start
+
+      - name: Activate against current WordPress and WooCommerce
+        id: activate
+        run: |
+          set -euo pipefail
+
+          echo "::group::Environment"
+          wp-env run cli wp cli info
+          WP_VER=$(wp-env run cli wp core version | tr -d '\r')
+          echo "WordPress: $WP_VER (matrix: ${{ matrix.wordpress }})"
+          echo "::endgroup::"
+
+          echo "::group::Install WooCommerce (WordPress.org current stable)"
+          wp-env run cli wp plugin install woocommerce --activate
+          echo "::endgroup::"
+
+          echo "::group::Install Requires Plugins header dependencies"
+          DEPENDENCIES=$(wp-env run cli wp plugin get "$PLUGIN_SLUG" --field=requires_plugins | tr ',' ' ' | tr -d '\r')
+          if [ -n "${DEPENDENCIES// /}" ]; then
+            echo "Installing plugin dependencies: $DEPENDENCIES"
+            wp-env run cli wp plugin install --activate $DEPENDENCIES
+          else
+            echo "Plugin has no Requires Plugins header"
+          fi
+          echo "::endgroup::"
+
+          echo "::group::Activate $PLUGIN_SLUG"
+          wp-env run cli wp plugin activate "$PLUGIN_SLUG"
+          echo "::endgroup::"
+
+          STATUS=$(wp-env run cli wp plugin get "$PLUGIN_SLUG" --field=status | tr -d '\r')
+          if [ "$STATUS" != "active" ]; then
+            echo "::error::Plugin $PLUGIN_SLUG status is '$STATUS' (expected active)"
+            wp-env run cli wp plugin list
+            exit 1
+          fi
+
+          wp-env run cli wp eval 'echo "boot-ok";'
+
+          WC_VER="n/a"
+          if wp-env run cli wp plugin is-active woocommerce; then
+            WC_VER=$(wp-env run cli wp plugin get woocommerce --field=version | tr -d '\r')
+          fi
+
+          echo "::group::Active plugins"
+          wp-env run cli wp plugin list --status=active
+          echo "::endgroup::"
+
+          {
+            echo "## Compatibility"
+            echo ""
+            echo "- Plugin: \`$PLUGIN_SLUG\` (active)"
+            echo "- WordPress: \`$WP_VER\`"
+            echo "- WooCommerce: \`$WC_VER\`"
+            echo ""
+            echo "Green means this build activated on current cores without a PHP fatal. It is evidence to bump \`Tested up to\` / \`WC tested up to\`. It is not a full product sign-off."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail on PHP fatals
+        if: always() && steps.start.outcome == 'success'
+        run: |
+          set -euo pipefail
+          if wp-env run cli bash -c 'test -f wp-content/debug.log'; then
+            echo "::group::debug.log"
+            LOG=$(wp-env run cli bash -c 'cat wp-content/debug.log')
+            printf '%s\n' "$LOG"
+            echo "::endgroup::"
+            if printf '%s\n' "$LOG" | grep -qE 'PHP Fatal error|PHP Parse error'; then
+              echo "::error::PHP fatal or parse error in debug.log"
+              exit 1
+            fi
+          else
+            echo "No debug.log (no PHP errors logged)"
+          fi

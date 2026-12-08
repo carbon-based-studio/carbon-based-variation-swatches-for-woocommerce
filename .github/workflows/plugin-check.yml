@@ -6,9 +6,96 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   plugin-check:
-    uses: carbon-based-studio/github-workflows/.github/workflows/plugin-check.yml@main
-    with:
-      plugin-dir: production/carbon-based-variation-swatches-for-woocommerce
-      plugin-slug: carbon-based-variation-swatches-for-woocommerce
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Setup wp-env
+        env:
+          BUILD_DIR: production/carbon-based-variation-swatches-for-woocommerce
+        run: |
+          PLUGIN_DIR=$(realpath "$BUILD_DIR")
+          PLUGIN_SLUG="carbon-based-variation-swatches-for-woocommerce"
+          echo "PLUGIN_DIR=$PLUGIN_DIR" >> "$GITHUB_ENV"
+          echo "PLUGIN_SLUG=$PLUGIN_SLUG" >> "$GITHUB_ENV"
+
+          cat > .wp-env.json <<EOF
+          {
+            "core": null,
+            "port": 8880,
+            "testsEnvironment": false,
+            "mappings": { "wp-content/plugins/${PLUGIN_SLUG}": "${PLUGIN_DIR}" }
+          }
+          EOF
+
+          npm -g --no-fund i @wordpress/env@11.7.0
+
+      - name: Start wp-env
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          shell: bash
+          command: wp-env start
+
+      - name: Run Plugin Check
+        run: |
+          echo "::group::Debugging information"
+          wp-env run cli wp cli info
+          wp-env run cli wp plugin list
+          echo "::endgroup::"
+
+          echo "::group::Install plugin-check"
+          wp-env run cli wp plugin install plugin-check --activate
+          echo "::endgroup::"
+
+          echo "::group::Install dependencies"
+          DEPENDENCIES=$(wp-env run cli wp plugin get "$PLUGIN_SLUG" --field=requires_plugins | tr ',' ' ' | tr -d '\r')
+          if [ -n "${DEPENDENCIES// /}" ]; then
+            echo "Installing plugin dependencies: $DEPENDENCIES"
+            wp-env run cli wp plugin install --activate $DEPENDENCIES
+          else
+            echo "Plugin has no dependencies"
+          fi
+          echo "::endgroup::"
+
+          wp-env run cli wp plugin activate "$PLUGIN_SLUG"
+
+          echo "::group::Run Plugin Check"
+          RESULTS="${RUNNER_TEMP}/plugin-check-results.json"
+          EXCLUDES="plugin_updater"
+          wp-env run cli wp plugin check "$PLUGIN_SLUG" \
+            --format=json \
+            --exclude-files=.wp-env.json \
+            --exclude-checks="$EXCLUDES" \
+            --require=./wp-content/plugins/plugin-check/cli.php \
+            > "$RESULTS"
+          cat "$RESULTS"
+
+          echo "::endgroup::"
+
+          if [ -s "$RESULTS" ] && grep -Eq '"type"[[:space:]]*:[[:space:]]*"ERROR"' "$RESULTS"; then
+            echo "::error::Plugin Check reported issues for $PLUGIN_SLUG"
+            exit 1
+          fi
+
+      - name: Upload plugin-check results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: plugin-check-results
+          path: ${{ runner.temp }}/plugin-check-results.json
+          if-no-files-found: ignore
