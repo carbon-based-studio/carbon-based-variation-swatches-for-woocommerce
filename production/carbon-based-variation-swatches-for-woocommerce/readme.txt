@@ -1,10 +1,10 @@
 === Carbon Based Variation Swatches for WooCommerce ===
 Contributors: carbonbasedstudio
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
-Updated: 2026-12-08
+Stable tag: 1.0.2
+Updated: 2026-12-09
 WC requires at least: 8.0
 WC tested up to: 11.3
 License: GPLv2 or later
@@ -27,6 +27,9 @@ Settings live under **Carbon Based → Variation Swatches** when other Carbon Ba
 4. Open **Carbon Based → Variation Swatches** to choose where swatches appear and how they look.
 
 == Changelog ==
+
+= 1.0.2 =
+* Tested with WordPress 7.2.
 
 = 1.0.1 =
 * Do not boot when Comic Book Shop Variation Swatches is active; settings honour an empty saved option; uninstall can remove legacy option key.
