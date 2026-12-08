@@ -101,7 +101,9 @@ final class CBS_Variation_Swatches_Plugin {
         $data = [];
         foreach ( $variation_ids as $variation_id ) {
             $variation = wc_get_product( $variation_id );
-            if ( ! $variation ) continue;
+            if ( ! $variation || ! $variation->is_type( 'variation' ) ) {
+                continue;
+            }
 
             $price_html = $variation->get_price_html();
             if ( strpos( $price_html, '<span class="price">' ) === false ) {
