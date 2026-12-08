@@ -1,12 +1,12 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
-  Wait until the six CBS GitHub publish checks are green on a commit — then exit immediately.
+  Wait until the six CBS GitHub publish checks are green on a commit â€” then exit immediately.
 
 .DESCRIPTION
   Source of truth for agents and publish-github-release.ps1.
 
-  GitHub workflow names are "PHP Lint", "PHPCS", … but check-run names are
+  GitHub workflow names are "PHP Lint", "PHPCS", â€¦ but check-run names are
   "php-lint / php-lint" or "compatibility / compatibility (latest)". Matching only the pretty names looks like CI never
   finished. This script accepts both, uses the full 40-char SHA, and polls
   immediately (no opening sleep).

@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Build Variation Swatches for WooCommerce release zip, push main (optional), and publish GitHub Release.

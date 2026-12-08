@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Carbon Based Variation Swatches for WooCommerce
  * Description: Lightweight variation swatches for WooCommerce product pages and archives with pre-warmed caches and server-side default variation resolution.
- * Version: 1.0.0
- * Updated: 2026-12-05
+ * Version: 1.0.1
+ * Updated: 2026-12-08
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -22,7 +22,24 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-if ( defined( 'CBSVS_PLUGIN_FILE' ) && false !== strpos( (string) CBSVS_PLUGIN_FILE, 'comic-book-shop-variation-swatches' ) ) {
+/**
+ * Whether the legacy Comic Book Shop variation swatches plugin should take precedence.
+ */
+function cbs_variation_swatches_legacy_plugin_active(): bool {
+	if ( defined( 'CBSVS_PLUGIN_FILE' ) && false !== strpos( (string) CBSVS_PLUGIN_FILE, 'comic-book-shop-variation-swatches' ) ) {
+		return true;
+	}
+	if ( ! function_exists( 'is_plugin_active' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	return is_plugin_active( 'comic-book-shop-variation-swatches/cbsvs-variation-swatches.php' );
+}
+
+/**
+ * Admin notice when both plugins are on the active list during cutover.
+ */
+function cbs_variation_swatches_register_legacy_conflict_notice(): void {
 	add_action(
 		'admin_notices',
 		static function (): void {
@@ -34,7 +51,6 @@ if ( defined( 'CBSVS_PLUGIN_FILE' ) && false !== strpos( (string) CBSVS_PLUGIN_F
 			echo '</p></div>';
 		}
 	);
-	return;
 }
 
 add_action(
@@ -71,5 +87,16 @@ function cbs_variation_swatches_plugin(): CBS_Variation_Swatches_Plugin {
 }
 
 register_activation_hook( __FILE__, [ 'CBS_Variation_Swatches_Settings', 'migrate_legacy_on_activation' ] );
-cbs_variation_swatches_plugin();
-new CBS_Variation_Swatches_Admin();
+
+add_action(
+	'plugins_loaded',
+	static function (): void {
+		if ( cbs_variation_swatches_legacy_plugin_active() ) {
+			cbs_variation_swatches_register_legacy_conflict_notice();
+			return;
+		}
+		cbs_variation_swatches_plugin();
+		new CBS_Variation_Swatches_Admin();
+	},
+	5
+);

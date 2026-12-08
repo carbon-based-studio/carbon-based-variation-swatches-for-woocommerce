@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Pre-publish invariant checks for Variation Swatches for WooCommerce (catch accidental omissions before zip/GitHub).

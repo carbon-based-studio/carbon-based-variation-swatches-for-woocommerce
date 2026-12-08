@@ -5,6 +5,9 @@ name: Sync WordPress.org assets
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   assets:
     name: Sync SVN assets

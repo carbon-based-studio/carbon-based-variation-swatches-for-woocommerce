@@ -13,3 +13,4 @@ if ( ! is_array( $settings ) || empty( $settings['uninstall_remove_data'] ) ) {
 }
 
 delete_option( 'cbs_variation_swatches_settings' );
+delete_option( 'cbsvs_options' );

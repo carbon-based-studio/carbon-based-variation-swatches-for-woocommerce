@@ -3,8 +3,8 @@ Contributors: carbonbasedstudio
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
-Updated: 2026-12-05
+Stable tag: 1.0.1
+Updated: 2026-12-08
 WC requires at least: 8.0
 WC tested up to: 11.3
 License: GPLv2 or later
@@ -28,10 +28,16 @@ Settings live under **Carbon Based → Variation Swatches** when other Carbon Ba
 
 == Changelog ==
 
+= 1.0.1 =
+* Do not boot when Comic Book Shop Variation Swatches is active; settings honour an empty saved option; uninstall can remove legacy option key.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Deactivate Comic Book Shop Variation Swatches before relying on this plugin. Saves honour an empty settings row; uninstall can remove legacy option data when you opt in under Advanced.
 
 = 1.0.0 =
 First public release.

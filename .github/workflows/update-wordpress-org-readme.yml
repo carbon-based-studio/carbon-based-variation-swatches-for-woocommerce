@@ -3,6 +3,9 @@ name: Update WordPress.org readme
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   readme:
     name: Update trunk and stable tag readme
@@ -19,27 +22,25 @@ jobs:
           set -euo pipefail
           sudo apt-get update -y
           sudo apt-get install -y subversion
-          src="production/carbon-based-variation-swatches-for-woocommerce/readme.txt"
+          slug="carbon-based-variation-swatches-for-woocommerce"
+          src="production/${slug}/readme.txt"
+          plugin="production/${slug}/${slug}.php"
           stable="$(grep -m 1 '^Stable tag:' "$src" | awk '{print $NF}' | tr -d '\r')"
           test -n "$stable"
-          grep -q 'manage your eBay Australia listings' "$src"
-          grep -q '^= More from Carbon Based Studio =$' "$src"
-          if ! grep -q '^== Frequently Asked Questions ==$' "$src"; then
-            echo "Refusing to publish a readme without the FAQ section."
+          grep -q 'Plugin Name: Carbon Based Variation Swatches for WooCommerce' "$plugin"
+          grep -q '^== Changelog ==$' "$src"
+          grep -q '^== Description ==$' "$src"
+          if grep -q 'Frequently Asked Questions' "$src"; then
+            echo "Refusing to publish a readme that still has a FAQ section."
             exit 1
           fi
-          if ! grep -q '^== Screenshots ==$' "$src"; then
-            echo "Refusing to publish a readme without the Screenshots section."
-            exit 1
-          fi
-          slug="carbon-based-variation-swatches-for-woocommerce"
           svn checkout --depth immediates "https://plugins.svn.wordpress.org/${slug}/" svn-wp
           svn update --set-depth infinity svn-wp/trunk
           svn update --set-depth infinity "svn-wp/tags/${stable}"
           cp "$src" svn-wp/trunk/readme.txt
           cp "$src" "svn-wp/tags/${stable}/readme.txt"
           php_name="${slug}.php"
-          wc="$(grep -m 1 '^WC tested up to:' "$src" | awk '{print $NF}' | tr -d '\r')"
+          wc="$(grep -m 1 'WC tested up to:' "$plugin" | sed -E 's/.*WC tested up to:[[:space:]]*//; s/\r$//')"
           test -n "$wc"
           for copy in "svn-wp/trunk/${php_name}" "svn-wp/tags/${stable}/${php_name}"; do
             test -f "$copy"

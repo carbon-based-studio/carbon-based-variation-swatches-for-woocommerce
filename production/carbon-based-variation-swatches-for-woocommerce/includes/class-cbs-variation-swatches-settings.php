@@ -39,14 +39,19 @@ final class CBS_Variation_Swatches_Settings {
 	 */
 	public static function get(): array {
 		$stored = get_option( self::OPTION_KEY, null );
-		if ( ! is_array( $stored ) || $stored === [] ) {
+		if ( null === $stored ) {
 			$legacy = get_option( self::LEGACY_KEY, [] );
 			if ( is_array( $legacy ) && $legacy !== [] ) {
 				return self::apply_defaults( self::strip_disallowed_legacy_keys( $legacy ) );
 			}
+			$stored = [];
 		}
 
-		return self::apply_defaults( is_array( $stored ) ? self::strip_disallowed_legacy_keys( $stored ) : [] );
+		if ( ! is_array( $stored ) ) {
+			$stored = [];
+		}
+
+		return self::apply_defaults( self::strip_disallowed_legacy_keys( $stored ) );
 	}
 
 	/**
