@@ -101,7 +101,7 @@ final class CBS_Variation_Swatches_Plugin {
         $data = [];
         foreach ( $variation_ids as $variation_id ) {
             $variation = wc_get_product( $variation_id );
-            if ( ! $variation || ! $variation->is_type( 'variation' ) ) {
+            if ( ! $variation instanceof \WC_Product_Variation ) {
                 continue;
             }
 
