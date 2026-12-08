@@ -112,7 +112,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 		$this->updater             = $args['updater'];
 		$this->license_option      = (string) ( $args['license_option'] ?? '' );
 		$this->plugin_file         = (string) ( $args['plugin_file'] ?? '' );
-		$this->text_domain         = (string) ( $args['text_domain'] ?? 'carbon-based-menu-search' );
+		$this->text_domain         = (string) ( $args['text_domain'] ?? 'carbon-based-variation-swatches-for-woocommerce' );
 		$this->capability          = (string) ( $args['capability'] ?? 'manage_options' );
 		$this->hook_contains       = (string) ( $args['hook_contains'] ?? '' );
 		$this->render_action       = (string) ( $args['render_action'] ?? '' );
@@ -147,7 +147,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 			: null;
 
 		if ( $this->text_domain === '' ) {
-			$this->text_domain = 'carbon-based-menu-search';
+			$this->text_domain = 'carbon-based-variation-swatches-for-woocommerce';
 		}
 		if ( $this->capability === '' ) {
 			$this->capability = 'manage_options';
@@ -232,14 +232,14 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				'noticeBandSelector'    => $this->notice_band_selector,
 				'ajaxNoticeClass'       => $this->ajax_notice_class,
 				'canUpdatePlugins'      => current_user_can( 'update_plugins' ),
-				'dismissLabel'          => __( 'Dismiss this notice.', 'carbon-based-menu-search' ),
-				'checkFailedLabel'      => __( 'Update check failed.', 'carbon-based-menu-search' ),
-				'updatingLabel'         => __( 'Updating…', 'carbon-based-menu-search' ),
-				'updatedLabel'          => __( 'Updated!', 'carbon-based-menu-search' ),
-				'updateFailedLabel'     => __( 'Update failed.', 'carbon-based-menu-search' ),
-				'updateInProgressLabel' => __( 'Another update is already in progress. Please wait and try again.', 'carbon-based-menu-search' ),
-				'updateTimeoutLabel'    => __( 'Update timed out. The server may be unable to download the release from the shop - check Plugins > Installed Plugins or try again.', 'carbon-based-menu-search' ),
-				'renewLabel'            => __( 'Renew licence', 'carbon-based-menu-search' ),
+				'dismissLabel'          => __( 'Dismiss this notice.', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'checkFailedLabel'      => __( 'Update check failed.', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'updatingLabel'         => __( 'Updating…', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'updatedLabel'          => __( 'Updated!', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'updateFailedLabel'     => __( 'Update failed.', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'updateInProgressLabel' => __( 'Another update is already in progress. Please wait and try again.', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'updateTimeoutLabel'    => __( 'Update timed out. The server may be unable to download the release from the shop - check Plugins > Installed Plugins or try again.', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'renewLabel'            => __( 'Renew licence', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'updateTimeoutMs'       => 120000,
 			]
 		);
@@ -264,7 +264,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 		if ( 'deactivate' === $action ) {
 			$license = trim( (string) get_option( $this->license_option, '' ) );
 			if ( '' === $license ) {
-				$this->set_notice( 'missing', __( 'No licence key stored on this site.', 'carbon-based-menu-search' ), 'error' );
+				$this->set_notice( 'missing', __( 'No licence key stored on this site.', 'carbon-based-variation-swatches-for-woocommerce' ), 'error' );
 				$this->redirect_after_save();
 				return;
 			}
@@ -276,7 +276,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				return;
 			}
 
-			$this->set_notice( 'deactivated', __( 'Licence removed from this site.', 'carbon-based-menu-search' ), 'success' );
+			$this->set_notice( 'deactivated', __( 'Licence removed from this site.', 'carbon-based-variation-swatches-for-woocommerce' ), 'success' );
 			$this->redirect_after_save();
 			return;
 		}
@@ -286,7 +286,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 			: '';
 
 		if ( '' === $license_key ) {
-			$this->set_notice( 'missing', __( 'Enter a licence key.', 'carbon-based-menu-search' ), 'error' );
+			$this->set_notice( 'missing', __( 'Enter a licence key.', 'carbon-based-variation-swatches-for-woocommerce' ), 'error' );
 			$this->redirect_after_save();
 			return;
 		}
@@ -298,7 +298,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 			return;
 		}
 
-		$this->set_notice( 'activated', __( 'Licence activated.', 'carbon-based-menu-search' ), 'success' );
+		$this->set_notice( 'activated', __( 'Licence activated.', 'carbon-based-variation-swatches-for-woocommerce' ), 'success' );
 		$this->redirect_after_save();
 	}
 
@@ -308,7 +308,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 
 		if ( ! current_user_can( $this->capability ) ) {
 			wp_send_json_error(
-				[ 'message' => __( 'Unauthorized.', 'carbon-based-menu-search' ) ],
+				[ 'message' => __( 'Unauthorized.', 'carbon-based-variation-swatches-for-woocommerce' ) ],
 				403
 			);
 		}
@@ -318,7 +318,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 		if ( ! $payload['canCheck'] ) {
 			wp_send_json_error(
 				[
-					'message' => __( 'Activate a licence before checking for updates.', 'carbon-based-menu-search' ),
+					'message' => __( 'Activate a licence before checking for updates.', 'carbon-based-variation-swatches-for-woocommerce' ),
 					'type'    => 'error',
 				]
 			);
@@ -340,9 +340,9 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				'latest'        => null,
 				'available'     => false,
 				'type'          => 'error',
-				'message'       => __( 'Activate a licence before checking for updates.', 'carbon-based-menu-search' ),
+				'message'       => __( 'Activate a licence before checking for updates.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'licenseStatus' => 'not_activated',
-				'licenseLabel'  => __( 'Not activated', 'carbon-based-menu-search' ),
+				'licenseLabel'  => __( 'Not activated', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'renewUrl'      => '',
 			];
 		}
@@ -358,11 +358,11 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				'available'           => false,
 				'canUpdatePlugins'    => current_user_can( 'update_plugins' ),
 				'type'                => 'error',
-				'message'             => __( 'This licence has been revoked. Contact support if you believe this is an error.', 'carbon-based-menu-search' ),
+				'message'             => __( 'This licence has been revoked. Contact support if you believe this is an error.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'noPermissionMessage' => '',
 				'upgradeLabel'        => '',
 				'licenseStatus'       => 'revoked',
-				'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Revoked', 'carbon-based-menu-search' ) ), 
+				'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Revoked', 'carbon-based-variation-swatches-for-woocommerce' ) ), 
 				'renewUrl'            => '',
 			];
 		}
@@ -375,11 +375,11 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				'available'           => false,
 				'canUpdatePlugins'    => current_user_can( 'update_plugins' ),
 				'type'                => 'warning',
-				'message'             => __( 'This licence has expired. Renew to receive updates.', 'carbon-based-menu-search' ),
+				'message'             => __( 'This licence has expired. Renew to receive updates.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'noPermissionMessage' => '',
 				'upgradeLabel'        => '',
 				'licenseStatus'       => 'expired',
-				'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Expired', 'carbon-based-menu-search' ) ), 
+				'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Expired', 'carbon-based-variation-swatches-for-woocommerce' ) ), 
 				'renewUrl'            => $renew_url,
 			];
 		}
@@ -392,22 +392,22 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				'available'           => false,
 				'canUpdatePlugins'    => current_user_can( 'update_plugins' ),
 				'type'                => 'error',
-				'message'             => __( 'This licence key is not valid for this product.', 'carbon-based-menu-search' ),
+				'message'             => __( 'This licence key is not valid for this product.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'noPermissionMessage' => '',
 				'upgradeLabel'        => '',
 				'licenseStatus'       => 'invalid',
-				'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Invalid', 'carbon-based-menu-search' ) ), 
+				'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Invalid', 'carbon-based-variation-swatches-for-woocommerce' ) ), 
 				'renewUrl'            => '',
 			];
 		}
 
-		$message = __( 'You are running the latest version.', 'carbon-based-menu-search' );
+		$message = __( 'You are running the latest version.', 'carbon-based-variation-swatches-for-woocommerce' );
 		$type    = 'success';
 
 		if ( ! empty( $state['available'] ) && null !== ( $state['latest'] ?? null ) ) {
 			$message = sprintf(
 				/* translators: %s: latest plugin version */
-				__( 'Update available: version %s.', 'carbon-based-menu-search' ), 
+				__( 'Update available: version %s.', 'carbon-based-variation-swatches-for-woocommerce' ), 
 				(string) $state['latest']
 			);
 		}
@@ -423,18 +423,18 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 			'noPermissionMessage' => '',
 			'upgradeLabel'        => '',
 			'licenseStatus'       => $license_status,
-			'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Active', 'carbon-based-menu-search' ) ), 
+			'licenseLabel'        => (string) ( $state['license_label'] ?? __( 'Active', 'carbon-based-variation-swatches-for-woocommerce' ) ), 
 			'renewUrl'            => '',
 		];
 
 		if ( ! empty( $state['available'] ) && null !== ( $state['latest'] ?? null ) && ! current_user_can( 'update_plugins' ) ) {
-			$payload['noPermissionMessage'] = __( 'An update is available. Ask a site administrator to install it.', 'carbon-based-menu-search' );
+			$payload['noPermissionMessage'] = __( 'An update is available. Ask a site administrator to install it.', 'carbon-based-variation-swatches-for-woocommerce' );
 		}
 
 		if ( ! empty( $state['available'] ) && null !== ( $state['latest'] ?? null ) && current_user_can( 'update_plugins' ) ) {
 			$payload['upgradeLabel'] = sprintf(
 				/* translators: %s: latest plugin version */
-				__( 'Update to version %s', 'carbon-based-menu-search' ), 
+				__( 'Update to version %s', 'carbon-based-variation-swatches-for-woocommerce' ), 
 				(string) $state['latest']
 			);
 		}
@@ -463,10 +463,10 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 			<?php wp_nonce_field( $this->nonce_save ); ?>
 
 			<div class="<?php echo esc_attr( $this->panel_class ); ?>">
-				<h3 class="<?php echo esc_attr( $this->panel_title_class ); ?>"><?php echo esc_html( __( 'Licence activation', 'carbon-based-menu-search' ) ); ?></h3>
+				<h3 class="<?php echo esc_attr( $this->panel_title_class ); ?>"><?php echo esc_html( __( 'Licence activation', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></h3>
 				<?php if ( ! $is_active ) : ?>
 				<p class="description">
-					<?php echo esc_html( __( 'Your licence key is in your order email or My Account > Licences on carbonbasedstudio.com.', 'carbon-based-menu-search' ) ); ?>
+					<?php echo esc_html( __( 'Your licence key is in your order email or My Account > Licences on carbonbasedstudio.com.', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?>
 				</p>
 				<?php endif; ?>
 
@@ -476,7 +476,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				<table class="form-table cbs-license-settings__form-table" role="presentation">
 					<?php if ( $is_active ) : ?>
 					<tr>
-						<th scope="row"><?php echo esc_html( __( 'Licence status', 'carbon-based-menu-search' ) ); ?></th>
+						<th scope="row"><?php echo esc_html( __( 'Licence status', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></th>
 						<td>
 							<span
 								id="<?php echo esc_attr( $this->id_prefix . '-license-status-label' ); ?>"
@@ -489,7 +489,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 										class="button button-secondary"
 										target="_blank"
 										rel="noopener noreferrer"
-									><?php echo esc_html( __( 'Renew licence', 'carbon-based-menu-search' ) ); ?></a>
+									><?php echo esc_html( __( 'Renew licence', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></a>
 								</p>
 							<?php endif; ?>
 						</td>
@@ -497,7 +497,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 					<?php endif; ?>
 					<tr>
 						<th scope="row">
-							<label for="<?php echo esc_attr( $key_id ); ?>"><?php echo esc_html( __( 'Licence key', 'carbon-based-menu-search' ) ); ?></label>
+							<label for="<?php echo esc_attr( $key_id ); ?>"><?php echo esc_html( __( 'Licence key', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></label>
 						</th>
 						<td>
 							<input
@@ -518,21 +518,21 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 
 				<p class="cbs-license-settings__actions cbs-license-settings__actions--licence">
 					<button type="submit" name="<?php echo esc_attr( $action_name ); ?>" value="activate" class="button button-primary">
-						<?php echo esc_html( $is_active ? __( 'Save licence', 'carbon-based-menu-search' ) : __( 'Activate licence', 'carbon-based-menu-search' ) ); ?>
+						<?php echo esc_html( $is_active ? __( 'Save licence', 'carbon-based-variation-swatches-for-woocommerce' ) : __( 'Activate licence', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?>
 					</button>
 					<?php if ( $is_active ) : ?>
 						<button type="submit" name="<?php echo esc_attr( $action_name ); ?>" value="deactivate" class="button">
-							<?php echo esc_html( __( 'Remove licence from this site', 'carbon-based-menu-search' ) ); ?>
+							<?php echo esc_html( __( 'Remove licence from this site', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?>
 						</button>
 					<?php endif; ?>
 				</p>
 			</div>
 
 			<div class="<?php echo esc_attr( $this->panel_class ); ?>">
-				<h3 class="<?php echo esc_attr( $this->panel_title_class ); ?>"><?php echo esc_html( __( 'Updates', 'carbon-based-menu-search' ) ); ?></h3>
+				<h3 class="<?php echo esc_attr( $this->panel_title_class ); ?>"><?php echo esc_html( __( 'Updates', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></h3>
 				<?php if ( ! $is_active ) : ?>
 				<p class="description">
-					<?php echo esc_html( __( 'Activate a licence to check for updates.', 'carbon-based-menu-search' ) ); ?>
+					<?php echo esc_html( __( 'Activate a licence to check for updates.', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?>
 				</p>
 				<?php endif; ?>
 
@@ -541,14 +541,14 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 				<?php endif; ?>
 				<table class="form-table cbs-license-settings__form-table" role="presentation">
 					<tr class="cbs-license-settings__version-row-wrap">
-						<th scope="row"><?php echo esc_html( __( 'Installed version', 'carbon-based-menu-search' ) ); ?></th>
+						<th scope="row"><?php echo esc_html( __( 'Installed version', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></th>
 						<td>
 							<span id="<?php echo esc_attr( $this->id_prefix . '-license-installed-version' ); ?>" class="cbs-license-settings__version"><?php echo esc_html( (string) ( $update_state['installed'] ?? '' ) ); ?></span>
 						</td>
 					</tr>
 					<tr>
 						<th scope="row">
-							<?php echo esc_html( __( 'Updates', 'carbon-based-menu-search' ) ); ?>
+							<?php echo esc_html( __( 'Updates', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?>
 						</th>
 						<td>
 							<div class="cbs-license-settings__check-row">
@@ -559,7 +559,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 									aria-busy="false"
 									<?php disabled( empty( $update_state['can_check'] ) ); ?>
 								>
-									<?php echo esc_html( __( 'Check for updates', 'carbon-based-menu-search' ) ); ?>
+									<?php echo esc_html( __( 'Check for updates', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?>
 								</button>
 								<span class="cbs-inline-spinner" id="<?php echo esc_attr( $this->id_prefix . '-check-updates-spinner' ); ?>" aria-hidden="true"></span>
 							</div>
@@ -576,13 +576,13 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 							<?php
 							printf(
 								/* translators: %s: latest plugin version */
-								esc_html( __( 'Update to version %s', 'carbon-based-menu-search' ) ), 
+								esc_html( __( 'Update to version %s', 'carbon-based-variation-swatches-for-woocommerce' ) ), 
 								esc_html( (string) $update_state['latest'] )
 							);
 							?>
 						</button>
 					<?php elseif ( ! empty( $update_state['available'] ) && null !== ( $update_state['latest'] ?? null ) && ! current_user_can( 'update_plugins' ) ) : ?>
-						<p class="description"><?php echo esc_html( __( 'An update is available. Ask a site administrator to install it.', 'carbon-based-menu-search' ) ); ?></p>
+						<p class="description"><?php echo esc_html( __( 'An update is available. Ask a site administrator to install it.', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></p>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -619,7 +619,7 @@ final class CBSHUB_Plugins_Hub_License_Settings {
 		<div id="<?php echo esc_attr( $this->id_prefix . '-license-notice-' . $code ); ?>" class="<?php echo esc_attr( $this->plugin_notice_class( $type ) ); ?>">
 			<p><strong><?php echo esc_html( (string) $notice['message'] ); ?></strong></p>
 			<button type="button" class="notice-dismiss">
-				<span class="screen-reader-text"><?php echo esc_html( __( 'Dismiss this notice.', 'carbon-based-menu-search' ) ); ?></span>
+				<span class="screen-reader-text"><?php echo esc_html( __( 'Dismiss this notice.', 'carbon-based-variation-swatches-for-woocommerce' ) ); ?></span>
 			</button>
 		</div>
 		<?php

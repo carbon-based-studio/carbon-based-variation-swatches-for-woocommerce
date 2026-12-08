@@ -208,12 +208,12 @@ final class CBSHUB_Plugins_Hub {
 	 * @param string $page_slug    Admin page query arg.
 	 * @param string $text_domain  Plugin text domain for translations.
 	 */
-	public static function register_settings_toast_screen( string $page_slug, string $text_domain = 'carbon-based-menu-search' ): void {
+	public static function register_settings_toast_screen( string $page_slug, string $text_domain = 'carbon-based-variation-swatches-for-woocommerce' ): void {
 		$page_slug = sanitize_key( $page_slug );
 		if ( $page_slug === '' ) {
 			return;
 		}
-		self::$settings_toast_screens[ $page_slug ] = $text_domain !== '' ? $text_domain : 'carbon-based-menu-search';
+		self::$settings_toast_screens[ $page_slug ] = $text_domain !== '' ? $text_domain : 'carbon-based-variation-swatches-for-woocommerce';
 	}
 
 	/**
@@ -234,8 +234,8 @@ final class CBSHUB_Plugins_Hub {
 		}
 
 		$subnav = ! empty( $args['subnav'] );
-		$domain = isset( $args['text_domain'] ) ? (string) $args['text_domain'] : 'carbon-based-menu-search';
-		$domain = $domain !== '' ? $domain : 'carbon-based-menu-search';
+		$domain = isset( $args['text_domain'] ) ? (string) $args['text_domain'] : 'carbon-based-variation-swatches-for-woocommerce';
+		$domain = $domain !== '' ? $domain : 'carbon-based-variation-swatches-for-woocommerce';
 
 		self::$branded_admin_screens[ $page_slug ] = [
 			'type'         => $type,
@@ -245,7 +245,7 @@ final class CBSHUB_Plugins_Hub {
 
 		$use_toast = array_key_exists( 'toast', $args ) ? (bool) $args['toast'] : ( 'settings' === $type );
 		if ( $use_toast ) {
-			self::register_settings_toast_screen( $page_slug, 'carbon-based-menu-search' );
+			self::register_settings_toast_screen( $page_slug, 'carbon-based-variation-swatches-for-woocommerce' );
 		}
 	}
 
@@ -345,7 +345,7 @@ final class CBSHUB_Plugins_Hub {
 		$notice_class = 'notice notice-' . $raw . ' inline cbs-admin-plugin-notice';
 		$message      = sprintf(
 			/* translators: %s: notice type (success, warning, error, info) */
-			__( 'Preview notice (%s). Remove cbshub_preview_notice from the URL when finished.', 'carbon-based-menu-search' ),
+			__( 'Preview notice (%s). Remove cbshub_preview_notice from the URL when finished.', 'carbon-based-variation-swatches-for-woocommerce' ),
 			$raw
 		);
 
@@ -477,7 +477,7 @@ final class CBSHUB_Plugins_Hub {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- post-save redirect flag.
 		$settings_saved = isset( $_GET['settings-updated'] ) && 'true' === $_GET['settings-updated'];
 
-		$message = __( 'Settings saved', 'carbon-based-menu-search' );
+		$message = __( 'Settings saved', 'carbon-based-variation-swatches-for-woocommerce' );
 		/**
 		 * Filter the settings saved toast message on a CBS branded settings screen.
 		 *
@@ -614,7 +614,7 @@ final class CBSHUB_Plugins_Hub {
 			'cbshub-plugins-hub-dashboard',
 			'cbshubPluginsHubDashboard',
 			[
-				'copied' => __( 'Copied', 'carbon-based-menu-search' ),
+				'copied' => __( 'Copied', 'carbon-based-variation-swatches-for-woocommerce' ),
 			]
 		);
 	}
@@ -628,7 +628,7 @@ final class CBSHUB_Plugins_Hub {
 			[
 				'type'        => 'app',
 				'subnav'      => false,
-				'text_domain' => 'carbon-based-menu-search',
+				'text_domain' => 'carbon-based-variation-swatches-for-woocommerce',
 				'toast'       => false,
 			]
 		);
@@ -740,21 +740,21 @@ final class CBSHUB_Plugins_Hub {
 								/>
 							<?php endif; ?>
 							<h1 class="cbsh-page-header__title cbs-admin-page-header__title">
-								<span class="cbsh-page-header__brand"><?php esc_html_e( 'Carbon Based', 'carbon-based-menu-search' ); ?></span>
-								<span class="cbsh-page-header__product cbs-admin-page-header__product"><?php esc_html_e( 'Studio', 'carbon-based-menu-search' ); ?></span>
+								<span class="cbsh-page-header__brand"><?php esc_html_e( 'Carbon Based', 'carbon-based-variation-swatches-for-woocommerce' ); ?></span>
+								<span class="cbsh-page-header__product cbs-admin-page-header__product"><?php esc_html_e( 'Studio', 'carbon-based-variation-swatches-for-woocommerce' ); ?></span>
 							</h1>
 						</div>
-						<p class="cbsh-dashboard-header-tagline"><?php esc_html_e( 'Performance-focused WordPress & WooCommerce plugins.', 'carbon-based-menu-search' ); ?></p>
+						<p class="cbsh-dashboard-header-tagline"><?php esc_html_e( 'Performance-focused WordPress & WooCommerce plugins.', 'carbon-based-variation-swatches-for-woocommerce' ); ?></p>
 					</div>
 				</div>
 			</header>
-			<nav class="nav-tab-wrapper cbsh-tab-nav cbs-admin-nav wp-clearfix" aria-label="<?php esc_attr_e( 'Carbon Based Studio sections', 'carbon-based-menu-search' ); ?>">
+			<nav class="nav-tab-wrapper cbsh-tab-nav cbs-admin-nav wp-clearfix" aria-label="<?php esc_attr_e( 'Carbon Based Studio sections', 'carbon-based-variation-swatches-for-woocommerce' ); ?>">
 				<?php
 				$dashboard_tabs = [
-					'installed' => __( 'Installed', 'carbon-based-menu-search' ),
-					'plugins'   => __( 'Plugins', 'carbon-based-menu-search' ),
-					'guides'    => __( 'Guides', 'carbon-based-menu-search' ),
-					'support'   => __( 'Support', 'carbon-based-menu-search' ),
+					'installed' => __( 'Installed', 'carbon-based-variation-swatches-for-woocommerce' ),
+					'plugins'   => __( 'Plugins', 'carbon-based-variation-swatches-for-woocommerce' ),
+					'guides'    => __( 'Guides', 'carbon-based-variation-swatches-for-woocommerce' ),
+					'support'   => __( 'Support', 'carbon-based-variation-swatches-for-woocommerce' ),
 				];
 				foreach ( $dashboard_tabs as $dashboard_tab_key => $dashboard_tab_label ) :
 					$dashboard_tab_url = 'installed' === $dashboard_tab_key ? $base : add_query_arg( 'tab', $dashboard_tab_key, $base );
@@ -836,7 +836,7 @@ final class CBSHUB_Plugins_Hub {
 	 */
 	private function render_dashboard_installed_tab( array $installed ): void {
 		if ( $installed === [] ) {
-			echo '<p class="cbs-dashboard-empty">' . esc_html__( 'No Carbon Based Studio plugins are active on this site.', 'carbon-based-menu-search' ) . '</p>';
+			echo '<p class="cbs-dashboard-empty">' . esc_html__( 'No Carbon Based Studio plugins are active on this site.', 'carbon-based-variation-swatches-for-woocommerce' ) . '</p>';
 			return;
 		}
 
@@ -873,7 +873,7 @@ final class CBSHUB_Plugins_Hub {
 		}
 
 		echo '<div class="cbs-dashboard-suggest">';
-		echo '<h2 class="cbs-dashboard-suggest__title">' . esc_html__( 'Works well with', 'carbon-based-menu-search' ) . '</h2>';
+		echo '<h2 class="cbs-dashboard-suggest__title">' . esc_html__( 'Works well with', 'carbon-based-variation-swatches-for-woocommerce' ) . '</h2>';
 		echo '<ul class="cbs-dashboard-suggest__list">';
 		foreach ( $suggestions as $row ) {
 			echo '<li>';
@@ -949,7 +949,7 @@ final class CBSHUB_Plugins_Hub {
 		}
 		echo '</div>';
 
-		echo '<p class="cbs-dashboard-guides-index"><a class="button" href="' . esc_url( $docs ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'All user guides', 'carbon-based-menu-search' ) . '</a></p>';
+		echo '<p class="cbs-dashboard-guides-index"><a class="button" href="' . esc_url( $docs ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'All user guides', 'carbon-based-variation-swatches-for-woocommerce' ) . '</a></p>';
 	}
 
 	/**
@@ -981,35 +981,35 @@ final class CBSHUB_Plugins_Hub {
 		echo '<div class="cbs-dashboard-support">';
 
 		echo '<section class="cbs-dashboard-panel">';
-		echo '<h3 class="cbs-dashboard-panel__title">' . esc_html__( 'Get help', 'carbon-based-menu-search' ) . '</h3>';
+		echo '<h3 class="cbs-dashboard-panel__title">' . esc_html__( 'Get help', 'carbon-based-variation-swatches-for-woocommerce' ) . '</h3>';
 		echo '<p class="cbs-dashboard-support__lead">';
-		echo esc_html__( 'Please review the Guides tab and our FAQs first. If you still need help, contact us - we will be happy to help.', 'carbon-based-menu-search' );
+		echo esc_html__( 'Please review the Guides tab and our FAQs first. If you still need help, contact us - we will be happy to help.', 'carbon-based-variation-swatches-for-woocommerce' );
 		echo '</p>';
 		echo '<p class="cbs-dashboard-support__actions">';
-		echo '<a class="button button-primary" href="' . esc_url( $support ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open support page', 'carbon-based-menu-search' ) . '</a>';
-		echo '<a class="button" href="' . esc_url( $faqs ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open FAQs', 'carbon-based-menu-search' ) . '</a>';
-		echo '<a class="button" href="' . esc_url( $guides ) . '">' . esc_html__( 'Open Guides', 'carbon-based-menu-search' ) . '</a>';
+		echo '<a class="button button-primary" href="' . esc_url( $support ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open support page', 'carbon-based-variation-swatches-for-woocommerce' ) . '</a>';
+		echo '<a class="button" href="' . esc_url( $faqs ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Open FAQs', 'carbon-based-variation-swatches-for-woocommerce' ) . '</a>';
+		echo '<a class="button" href="' . esc_url( $guides ) . '">' . esc_html__( 'Open Guides', 'carbon-based-variation-swatches-for-woocommerce' ) . '</a>';
 		echo '</p>';
 		echo '<ul class="cbs-dashboard-support__emails">';
-		echo '<li><strong>' . esc_html__( 'General support:', 'carbon-based-menu-search' ) . '</strong> <a href="' . esc_url( 'mailto:' . $email_support ) . '">' . esc_html( $email_support ) . '</a></li>';
-		echo '<li><strong>' . esc_html__( 'Sales & licensing:', 'carbon-based-menu-search' ) . '</strong> <a href="' . esc_url( 'mailto:' . $email_sales ) . '">' . esc_html( $email_sales ) . '</a></li>';
-		echo '<li><strong>' . esc_html__( 'Accounts & billing:', 'carbon-based-menu-search' ) . '</strong> <a href="' . esc_url( 'mailto:' . $email_billing ) . '">' . esc_html( $email_billing ) . '</a></li>';
+		echo '<li><strong>' . esc_html__( 'General support:', 'carbon-based-variation-swatches-for-woocommerce' ) . '</strong> <a href="' . esc_url( 'mailto:' . $email_support ) . '">' . esc_html( $email_support ) . '</a></li>';
+		echo '<li><strong>' . esc_html__( 'Sales & licensing:', 'carbon-based-variation-swatches-for-woocommerce' ) . '</strong> <a href="' . esc_url( 'mailto:' . $email_sales ) . '">' . esc_html( $email_sales ) . '</a></li>';
+		echo '<li><strong>' . esc_html__( 'Accounts & billing:', 'carbon-based-variation-swatches-for-woocommerce' ) . '</strong> <a href="' . esc_url( 'mailto:' . $email_billing ) . '">' . esc_html( $email_billing ) . '</a></li>';
 		echo '</ul>';
-		echo '<p>' . esc_html__( 'Please include your order number for billing or refund questions. We aim to reply within 1-2 business days.', 'carbon-based-menu-search' ) . '</p>';
+		echo '<p>' . esc_html__( 'Please include your order number for billing or refund questions. We aim to reply within 1-2 business days.', 'carbon-based-variation-swatches-for-woocommerce' ) . '</p>';
 		echo '</section>';
 
 		echo '<section class="cbs-dashboard-panel">';
-		echo '<h3 class="cbs-dashboard-panel__title">' . esc_html__( 'When you write to us', 'carbon-based-menu-search' ) . '</h3>';
-		echo '<p class="cbs-dashboard-support__lead">' . esc_html__( 'Include the following so we can help faster:', 'carbon-based-menu-search' ) . '</p>';
+		echo '<h3 class="cbs-dashboard-panel__title">' . esc_html__( 'When you write to us', 'carbon-based-variation-swatches-for-woocommerce' ) . '</h3>';
+		echo '<p class="cbs-dashboard-support__lead">' . esc_html__( 'Include the following so we can help faster:', 'carbon-based-variation-swatches-for-woocommerce' ) . '</p>';
 		echo '<ul class="cbs-dashboard-support__list">';
-		echo '<li>' . esc_html__( 'Which plugin you were using, and what you were trying to do.', 'carbon-based-menu-search' ) . '</li>';
-		echo '<li>' . esc_html__( 'The plugin version from that plugin\'s settings header.', 'carbon-based-menu-search' ) . '</li>';
-		echo '<li>' . esc_html__( 'Licence status, if it is a paid plugin.', 'carbon-based-menu-search' ) . '</li>';
-		echo '<li>' . esc_html__( 'For WooCommerce plugins, useful lines from WooCommerce > Status > Logs.', 'carbon-based-menu-search' ) . '</li>';
+		echo '<li>' . esc_html__( 'Which plugin you were using, and what you were trying to do.', 'carbon-based-variation-swatches-for-woocommerce' ) . '</li>';
+		echo '<li>' . esc_html__( 'The plugin version from that plugin\'s settings header.', 'carbon-based-variation-swatches-for-woocommerce' ) . '</li>';
+		echo '<li>' . esc_html__( 'Licence status, if it is a paid plugin.', 'carbon-based-variation-swatches-for-woocommerce' ) . '</li>';
+		echo '<li>' . esc_html__( 'For WooCommerce plugins, useful lines from WooCommerce > Status > Logs.', 'carbon-based-variation-swatches-for-woocommerce' ) . '</li>';
 		echo '</ul>';
 		echo '<p class="cbs-dashboard-support__copy-row">';
-		echo '<label class="screen-reader-text" for="' . esc_attr( $env_id ) . '">' . esc_html__( 'Environment details for support', 'carbon-based-menu-search' ) . '</label>';
-		echo '<button type="button" class="button" data-cbs-copy-target="' . esc_attr( $env_id ) . '">' . esc_html__( 'Copy environment', 'carbon-based-menu-search' ) . '</button>';
+		echo '<label class="screen-reader-text" for="' . esc_attr( $env_id ) . '">' . esc_html__( 'Environment details for support', 'carbon-based-variation-swatches-for-woocommerce' ) . '</label>';
+		echo '<button type="button" class="button" data-cbs-copy-target="' . esc_attr( $env_id ) . '">' . esc_html__( 'Copy environment', 'carbon-based-variation-swatches-for-woocommerce' ) . '</button>';
 		echo '</p>';
 		echo '<textarea id="' . esc_attr( $env_id ) . '" class="cbs-dashboard-support__env" readonly="readonly" rows="12" spellcheck="false">' . esc_textarea( $env ) . '</textarea>';
 		echo '</section>';
@@ -1110,17 +1110,17 @@ final class CBSHUB_Plugins_Hub {
 
 		if ( 'guides' === $context ) {
 			$primary_url      = $guide_url;
-			$primary_label    = __( 'Open user guide', 'carbon-based-menu-search' );
+			$primary_label    = __( 'Open user guide', 'carbon-based-variation-swatches-for-woocommerce' );
 			$primary_external = true;
 		} elseif ( 'plugins' === $context ) {
 			$primary_url      = $product_url;
-			$primary_label    = __( 'View product', 'carbon-based-menu-search' );
+			$primary_label    = __( 'View product', 'carbon-based-variation-swatches-for-woocommerce' );
 			$primary_external = true;
 		} else {
 			$primary_url        = $args['settings'];
-			$primary_label      = __( 'Open settings', 'carbon-based-menu-search' );
+			$primary_label      = __( 'Open settings', 'carbon-based-variation-swatches-for-woocommerce' );
 			$secondary_url      = $guide_url;
-			$secondary_label    = __( 'User guide', 'carbon-based-menu-search' );
+			$secondary_label    = __( 'User guide', 'carbon-based-variation-swatches-for-woocommerce' );
 			$secondary_external = true;
 		}
 
@@ -1137,12 +1137,12 @@ final class CBSHUB_Plugins_Hub {
 		if ( $show_premium || $show_free || $show_installed ) {
 			echo '<span class="cbs-plugin-card__badges">';
 			if ( $show_premium ) {
-				echo '<span class="cbs-plugin-card__badge cbs-plugin-card__badge--premium">' . esc_html__( 'Premium', 'carbon-based-menu-search' ) . '</span>';
+				echo '<span class="cbs-plugin-card__badge cbs-plugin-card__badge--premium">' . esc_html__( 'Premium', 'carbon-based-variation-swatches-for-woocommerce' ) . '</span>';
 			} elseif ( $show_free ) {
-				echo '<span class="cbs-plugin-card__badge">' . esc_html__( 'Free', 'carbon-based-menu-search' ) . '</span>';
+				echo '<span class="cbs-plugin-card__badge">' . esc_html__( 'Free', 'carbon-based-variation-swatches-for-woocommerce' ) . '</span>';
 			}
 			if ( $show_installed ) {
-				echo '<span class="cbs-plugin-card__badge cbs-plugin-card__badge--installed">' . esc_html__( 'Installed', 'carbon-based-menu-search' ) . '</span>';
+				echo '<span class="cbs-plugin-card__badge cbs-plugin-card__badge--installed">' . esc_html__( 'Installed', 'carbon-based-variation-swatches-for-woocommerce' ) . '</span>';
 			}
 			echo '</span>';
 		}
@@ -1160,8 +1160,8 @@ final class CBSHUB_Plugins_Hub {
 			if ( ! empty( $update['available'] ) ) {
 				$latest = (string) ( $update['latest'] ?? '' );
 				$label  = $latest !== ''
-					? sprintf( /* translators: %s: new version */ __( 'Update available (%s)', 'carbon-based-menu-search' ), $latest )
-					: __( 'Update available', 'carbon-based-menu-search' );
+					? sprintf( /* translators: %s: new version */ __( 'Update available (%s)', 'carbon-based-variation-swatches-for-woocommerce' ), $latest )
+					: __( 'Update available', 'carbon-based-variation-swatches-for-woocommerce' );
 				$upgrade = (string) ( $update['upgrade_url'] ?? '' );
 				if ( $upgrade !== '' ) {
 					echo '<a class="cbs-plugin-card__chip cbs-plugin-card__chip--update" href="' . esc_url( $upgrade ) . '">' . esc_html( $label ) . '</a>';
@@ -1170,7 +1170,7 @@ final class CBSHUB_Plugins_Hub {
 				}
 			}
 			if ( $needs_woo ) {
-				echo '<span class="cbs-plugin-card__meta">' . esc_html__( 'Requires WooCommerce', 'carbon-based-menu-search' ) . '</span>';
+				echo '<span class="cbs-plugin-card__meta">' . esc_html__( 'Requires WooCommerce', 'carbon-based-variation-swatches-for-woocommerce' ) . '</span>';
 			}
 			echo '</div>';
 		}

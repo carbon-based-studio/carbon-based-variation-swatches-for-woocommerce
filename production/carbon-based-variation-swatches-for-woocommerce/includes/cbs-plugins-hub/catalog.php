@@ -49,12 +49,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 		$products = [
 			[
 				'id'                       => 'menu-search',
-				'name'                     => __( 'Menu Search', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Menu Search', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsms_settings_page',
 				'in_catalog'               => true,
 				'tier'                     => 'free',
 				'requires_woocommerce'     => false,
-				'one_liner'                => __( 'Adds a search toggle to classic WordPress menus, with a branded dropdown panel.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Adds a search toggle to classic WordPress menus, with a branded dropdown panel.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-menu-search/',
 				'guide_url'                => $shop . '/documentation/menu-search/',
 				'wporg_url'                => 'https://wordpress.org/plugins/carbon-based-menu-search/',
@@ -68,12 +68,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'menu-side-cart',
-				'name'                     => __( 'Menu Side Cart', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Menu Side Cart', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsmsc_settings_page',
 				'in_catalog'               => true,
 				'tier'                     => 'free',
 				'requires_woocommerce'     => true,
-				'one_liner'                => __( 'Adds a cart icon to classic menus and an off-canvas mini cart that updates without a reload.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Adds a cart icon to classic menus and an off-canvas mini cart that updates without a reload.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-menu-side-cart/',
 				'guide_url'                => $shop . '/documentation/menu-side-cart/',
 				'wporg_url'                => 'https://wordpress.org/plugins/carbon-based-menu-side-cart/',
@@ -87,17 +87,17 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'ajax-add-to-cart',
-				'name'                     => __( 'Variation Swatches for WooCommerce', 'carbon-based-menu-search' ),
+				'name'                     => __( 'AJAX Add to Cart', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbajaxatc_settings_page',
 				'in_catalog'               => true,
 				'tier'                     => 'free',
 				'requires_woocommerce'     => true,
-				'one_liner'                => __( 'AJAX add-to-cart on WooCommerce product pages so shoppers stay on the page.', 'carbon-based-menu-search' ),
-				'product_url'              => $shop . '/product/carbon-based-variation-swatches-for-woocommerce/',
+				'one_liner'                => __( 'AJAX add-to-cart on WooCommerce product pages so shoppers stay on the page.', 'carbon-based-variation-swatches-for-woocommerce' ),
+				'product_url'              => $shop . '/product/carbon-based-ajax-add-to-cart/',
 				'guide_url'                => $shop . '/documentation/ajax-add-to-cart/',
-				'wporg_url'                => 'https://wordpress.org/plugins/carbon-based-variation-swatches-for-woocommerce/',
+				'wporg_url'                => 'https://wordpress.org/plugins/carbon-based-ajax-add-to-cart/',
 				'plugin_files'             => [
-					'carbon-based-variation-swatches-for-woocommerce/carbon-based-variation-swatches-for-woocommerce.php',
+					'carbon-based-ajax-add-to-cart/carbon-based-ajax-add-to-cart.php',
 					'carbon-based-studio-ajax-add-to-cart/carbon-based-studio-ajax-add-to-cart.php',
 				],
 				'license_option'           => '',
@@ -106,12 +106,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'email-customizer-for-woocommerce',
-				'name'                     => __( 'Email Customizer', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Email Customizer', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbswec-woocommerce-email-customizer',
 				'in_catalog'               => true,
 				'tier'                     => 'free',
 				'requires_woocommerce'     => true,
-				'one_liner'                => __( 'Design WooCommerce customer emails in WordPress, with live preview and a test send.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Design WooCommerce customer emails in WordPress, with live preview and a test send.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-email-customizer-for-woocommerce/',
 				'guide_url'                => $shop . '/documentation/email-customizer-for-woocommerce/',
 				'wporg_url'                => 'https://wordpress.org/plugins/carbon-based-email-customizer-for-woocommerce/',
@@ -124,12 +124,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'image-controller',
-				'name'                     => __( 'Image Controller', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Image Controller', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsic_settings_page',
 				'in_catalog'               => true,
 				'tier'                     => 'premium',
 				'requires_woocommerce'     => false,
-				'one_liner'                => __( 'Smaller next-gen images, fewer unused thumbnails, and upload limits from one plugin.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Smaller next-gen images, fewer unused thumbnails, and upload limits from one plugin.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-image-controller/',
 				'guide_url'                => $shop . '/documentation/image-controller/',
 				'wporg_url'                => '',
@@ -143,12 +143,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'agentic-shop',
-				'name'                     => __( 'Agentic Shop', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Agentic Shop', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsas_settings_page',
 				'in_catalog'               => true,
 				'tier'                     => 'premium',
 				'requires_woocommerce'     => true,
-				'one_liner'                => __( 'Accept crypto and agent checkout flows on WooCommerce.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Accept crypto and agent checkout flows on WooCommerce.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-agentic-shop/',
 				'guide_url'                => $shop . '/documentation/agentic-shop/',
 				'wporg_url'                => '',
@@ -161,12 +161,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'auction-manager-nz',
-				'name'                     => __( 'Auction Manager - NZ', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Auction Manager - NZ', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsam-nz-listings',
 				'in_catalog'               => true,
 				'tier'                     => 'premium',
 				'requires_woocommerce'     => true,
-				'one_liner'                => __( 'Connect WooCommerce to Trade Me: prepare, publish, revise, and import sales as orders.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Connect WooCommerce to Trade Me: prepare, publish, revise, and import sales as orders.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-auction-manager-nz/',
 				'guide_url'                => $shop . '/documentation/auction-manager-nz/',
 				'wporg_url'                => '',
@@ -180,12 +180,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'auction-manager-ebay-au',
-				'name'                     => __( 'Auction Manager - eBay AU', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Auction Manager - eBay AU', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsam-ebay-au-listings',
 				'in_catalog'               => true,
 				'tier'                     => 'premium',
 				'requires_woocommerce'     => true,
-				'one_liner'                => __( 'Connect WooCommerce to eBay Australia: listings, policies, and order import.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Connect WooCommerce to eBay Australia: listings, policies, and order import.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-auction-manager-ebay-au/',
 				'guide_url'                => $shop . '/documentation/auction-manager-ebay-au/',
 				'wporg_url'                => '',
@@ -199,12 +199,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'mobile-menu',
-				'name'                     => __( 'Mobile Menu', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Mobile Menu', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsmm_settings_page',
 				'in_catalog'               => true,
 				'tier'                     => 'free',
 				'requires_woocommerce'     => false,
-				'one_liner'                => __( 'Fixed bottom bar and slide-out menu for mobile, with optional product search.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Fixed bottom bar and slide-out menu for mobile, with optional product search.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-mobile-menu/',
 				'guide_url'                => $shop . '/documentation/mobile-menu/',
 				'wporg_url'                => 'https://wordpress.org/plugins/carbon-based-mobile-menu/',
@@ -218,12 +218,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'coming-soon',
-				'name'                     => __( 'Coming Soon', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Coming Soon', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbscs_settings_page',
 				'in_catalog'               => false,
 				'tier'                     => 'free',
 				'requires_woocommerce'     => false,
-				'one_liner'                => __( 'A branded coming soon page with admin bypass.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'A branded coming soon page with admin bypass.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => '',
 				'guide_url'                => '',
 				'wporg_url'                => '',
@@ -237,12 +237,12 @@ final class CBSHUB_Plugins_Hub_Catalog {
 			],
 			[
 				'id'                       => 'auction-manager-ebay-us',
-				'name'                     => __( 'Auction Manager - eBay US', 'carbon-based-menu-search' ),
+				'name'                     => __( 'Auction Manager - eBay US', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'page_slug'                => 'cbsam-ebay-us-listings',
 				'in_catalog'               => true,
 				'tier'                     => 'premium',
 				'requires_woocommerce'     => true,
-				'one_liner'                => __( 'Connect WooCommerce to eBay United States: listings, policies, and order import.', 'carbon-based-menu-search' ),
+				'one_liner'                => __( 'Connect WooCommerce to eBay United States: listings, policies, and order import.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url'              => $shop . '/product/carbon-based-auction-manager-ebay-us/',
 				'guide_url'                => $shop . '/documentation/auction-manager-ebay-us/',
 				'wporg_url'                => '',
@@ -407,7 +407,7 @@ final class CBSHUB_Plugins_Hub_Catalog {
 		if ( $key === '' ) {
 			return [
 				'status' => 'not_activated',
-				'label'  => __( 'Not activated', 'carbon-based-menu-search' ),
+				'label'  => __( 'Not activated', 'carbon-based-variation-swatches-for-woocommerce' ),
 			];
 		}
 
@@ -495,7 +495,7 @@ final class CBSHUB_Plugins_Hub_Catalog {
 
 		if ( isset( $have['cbsmsc_settings_page'] ) && ! isset( $have['cbajaxatc_settings_page'] ) && is_array( $ajax ) ) {
 			$out[] = [
-				'text'        => __( 'Product-page add to cart will not open the side cart without Variation Swatches for WooCommerce.', 'carbon-based-menu-search' ),
+				'text'        => __( 'Product-page add to cart will not open the side cart without AJAX Add to Cart.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url' => (string) ( $ajax['product_url'] ?? '' ),
 				'name'        => (string) ( $ajax['name'] ?? '' ),
 			];
@@ -503,7 +503,7 @@ final class CBSHUB_Plugins_Hub_Catalog {
 
 		if ( isset( $have['cbajaxatc_settings_page'] ) && ! isset( $have['cbsmsc_settings_page'] ) && is_array( $cart ) ) {
 			$out[] = [
-				'text'        => __( 'Variation Swatches for WooCommerce pairs with Menu Side Cart for an off-canvas cart after add.', 'carbon-based-menu-search' ),
+				'text'        => __( 'AJAX Add to Cart pairs with Menu Side Cart for an off-canvas cart after add.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url' => (string) ( $cart['product_url'] ?? '' ),
 				'name'        => (string) ( $cart['name'] ?? '' ),
 			];
@@ -512,7 +512,7 @@ final class CBSHUB_Plugins_Hub_Catalog {
 		$has_auction = isset( $have['cbsam-nz-listings'] ) || isset( $have['cbsam-ebay-au-listings'] );
 		if ( $has_auction && ! isset( $have['cbsic_settings_page'] ) && is_array( $ic ) ) {
 			$out[] = [
-				'text'        => __( 'Image Controller keeps listing photos smaller without a separate image plugin.', 'carbon-based-menu-search' ),
+				'text'        => __( 'Image Controller keeps listing photos smaller without a separate image plugin.', 'carbon-based-variation-swatches-for-woocommerce' ),
 				'product_url' => (string) ( $ic['product_url'] ?? '' ),
 				'name'        => (string) ( $ic['name'] ?? '' ),
 			];
@@ -523,13 +523,13 @@ final class CBSHUB_Plugins_Hub_Catalog {
 
 	private static function license_status_label( string $status ): string {
 		$labels = [
-			'not_activated' => __( 'Not activated', 'carbon-based-menu-search' ),
-			'active'        => __( 'Active', 'carbon-based-menu-search' ),
-			'expired'       => __( 'Expired', 'carbon-based-menu-search' ),
-			'revoked'       => __( 'Revoked', 'carbon-based-menu-search' ),
-			'invalid'       => __( 'Invalid', 'carbon-based-menu-search' ),
-			'unknown'       => __( 'Unable to verify', 'carbon-based-menu-search' ),
-			'key_saved'     => __( 'Key saved', 'carbon-based-menu-search' ),
+			'not_activated' => __( 'Not activated', 'carbon-based-variation-swatches-for-woocommerce' ),
+			'active'        => __( 'Active', 'carbon-based-variation-swatches-for-woocommerce' ),
+			'expired'       => __( 'Expired', 'carbon-based-variation-swatches-for-woocommerce' ),
+			'revoked'       => __( 'Revoked', 'carbon-based-variation-swatches-for-woocommerce' ),
+			'invalid'       => __( 'Invalid', 'carbon-based-variation-swatches-for-woocommerce' ),
+			'unknown'       => __( 'Unable to verify', 'carbon-based-variation-swatches-for-woocommerce' ),
+			'key_saved'     => __( 'Key saved', 'carbon-based-variation-swatches-for-woocommerce' ),
 		];
 
 		return $labels[ $status ] ?? $status;

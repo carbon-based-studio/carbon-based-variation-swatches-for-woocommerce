@@ -129,9 +129,7 @@ final class CBSHUB_Plugins_Hub_Settings_UI {
 		if ( strpos( $extra_class, 'warning' ) !== false && strpos( $class, 'cbs-admin-disclosure--warning' ) === false ) {
 			$class .= ' cbs-admin-disclosure--warning';
 		}
-		if ( self::disclosure_should_open( $id, $open ) ) {
-			$open = true;
-		}
+		$open = self::disclosure_should_open( $id, $open );
 		echo '<details id="' . esc_attr( $id ) . '" class="' . esc_attr( $class ) . '"' . ( $open ? ' open' : '' ) . '>';
 		echo '<summary class="cbs-admin-disclosure-summary">';
 		echo '<span class="cbs-admin-disclosure-summary__label">' . esc_html( $label ) . '</span>';
@@ -144,19 +142,36 @@ final class CBSHUB_Plugins_Hub_Settings_UI {
 		echo '</div></details>';
 	}
 
-	public static function disclosure_should_open( string $id, bool $open ): bool {
-		if ( $open ) {
-			return true;
-		}
+	public static function disclosure_should_open( string $id, bool $default_open ): bool {
 		$config = self::current_screen();
 		if ( $config === null ) {
+			return $default_open;
+		}
+
+		if ( isset( $_GET[ self::QUERY_DISCLOSURES ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$ids = self::sanitize_disclosure_id_list(
+				wp_unslash( (string) $_GET[ self::QUERY_DISCLOSURES ] ), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				$config['id_prefix']
+			);
+			return in_array( $id, $ids, true );
+		}
+
+		if ( self::request_after_settings_save() ) {
 			return false;
 		}
-		$ids = self::sanitize_disclosure_id_list(
-			isset( $_GET[ self::QUERY_DISCLOSURES ] ) ? wp_unslash( (string) $_GET[ self::QUERY_DISCLOSURES ] ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$config['id_prefix']
-		);
-		return in_array( $id, $ids, true );
+
+		return $default_open;
+	}
+
+	/**
+	 * Whether the current request is the redirect right after options.php save.
+	 */
+	private static function request_after_settings_save(): bool {
+		if ( ! isset( $_GET['settings-updated'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return false;
+		}
+		$flag = strtolower( wp_unslash( (string) $_GET['settings-updated'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		return in_array( $flag, [ 'true', '1', 'yes' ], true );
 	}
 
 	/**
@@ -198,10 +213,42 @@ final class CBSHUB_Plugins_Hub_Settings_UI {
 		if ( ! is_string( $location ) || $location === '' ) {
 			return $location;
 		}
-		if ( self::config_for_current_post() === null ) {
+		$config = self::config_for_current_post();
+		if ( $config === null ) {
 			return $location;
 		}
+		if ( false !== strpos( $location, 'options.php' ) ) {
+			$slug = self::page_slug_for_config( $config );
+			if ( $slug !== '' ) {
+				$query = [];
+				$parts = wp_parse_url( $location );
+				if ( is_array( $parts ) && isset( $parts['query'] ) ) {
+					parse_str( (string) $parts['query'], $query );
+				}
+				$location = admin_url( 'admin.php?page=' . $slug );
+				if ( isset( $query['settings-updated'] ) ) {
+					$location = add_query_arg( 'settings-updated', $query['settings-updated'], $location );
+				}
+			}
+		}
 		return self::append_redirect_args( $location );
+	}
+
+	/**
+	 * @param array<string, mixed> $config Registered screen config.
+	 */
+	private static function page_slug_for_config( array $config ): string {
+		foreach ( self::$screens as $page_slug => $screen ) {
+			if ( $screen === $config ) {
+				return (string) $page_slug;
+			}
+			if ( isset( $config['option_group'], $screen['option_group'] )
+				&& (string) $config['option_group'] !== ''
+				&& (string) $screen['option_group'] === (string) $config['option_group'] ) {
+				return (string) $page_slug;
+			}
+		}
+		return '';
 	}
 
 	/**

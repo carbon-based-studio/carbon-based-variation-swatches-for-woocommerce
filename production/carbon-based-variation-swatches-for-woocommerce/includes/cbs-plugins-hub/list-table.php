@@ -134,7 +134,7 @@ final class CBSHUB_Plugins_Hub_List_Table {
 
 		$current = self::sanitize_per_page( $current );
 		if ( $label === '' ) {
-			$label = __( 'Per page', 'carbon-based-menu-search' );
+			$label = __( 'Per page', 'carbon-based-variation-swatches-for-woocommerce' );
 		}
 
 		$html  = '<span class="cbs-admin-list-per-page">';

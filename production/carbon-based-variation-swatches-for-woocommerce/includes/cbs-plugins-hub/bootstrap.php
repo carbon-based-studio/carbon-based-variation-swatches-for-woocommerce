@@ -319,7 +319,7 @@ if ( ! function_exists( 'cbshub_plugins_hub_register_settings_toast_screen' ) ) 
 	 * @param string $text_domain  Optional plugin text domain for the message string.
 	 */
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared hub API across CBS plugins.
-	function cbshub_plugins_hub_register_settings_toast_screen( string $page_slug, string $text_domain = 'carbon-based-menu-search' ): void {
+	function cbshub_plugins_hub_register_settings_toast_screen( string $page_slug, string $text_domain = 'carbon-based-variation-swatches-for-woocommerce' ): void {
 		if ( ! class_exists( 'CBSHUB_Plugins_Hub', false ) ) {
 			return;
 		}

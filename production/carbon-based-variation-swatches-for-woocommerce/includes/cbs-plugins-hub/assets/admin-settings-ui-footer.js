@@ -18,31 +18,28 @@
 		return '';
 	}
 
-	function findForm() {
+	function settingsForms() {
 		if (cfg.formSelector) {
 			try {
 				var named = document.querySelector(cfg.formSelector);
 				if (named) {
-					return named;
+					return [named];
 				}
 			} catch (e) {}
 		}
-		return (
-			wrap.querySelector('form[action*="options.php"]') ||
-			wrap.querySelector('form[action*="admin-post.php"]') ||
-			wrap.querySelector('form')
+		return Array.prototype.slice.call(
+			wrap.querySelectorAll('form[action*="options.php"], form[action*="admin-post.php"]')
 		);
 	}
 
 	function ensureField(form, name) {
-		var el = document.getElementById(name);
+		var el = form.querySelector('input[name="' + name + '"]');
 		if (el) {
 			return el;
 		}
 		el = document.createElement('input');
 		el.type = 'hidden';
 		el.name = name;
-		el.id = name;
 		form.appendChild(el);
 		return el;
 	}
@@ -70,10 +67,10 @@
 				open.push(el.id);
 			}
 		});
-		if (form) {
-			ensureField(form, cfg.fieldDisclosures || 'cbshub_open_disclosures').value =
+		settingsForms().forEach(function (target) {
+			ensureField(target, cfg.fieldDisclosures || 'cbshub_open_disclosures').value =
 				open.join(',');
-		}
+		});
 		try {
 			if (cfg.storagePrefix) {
 				localStorage.setItem(
@@ -101,9 +98,9 @@
 		wrap.querySelectorAll('.cbs-admin-nav [data-tab]').forEach(function (a) {
 			a.classList.toggle('nav-tab-active', a.getAttribute('data-tab') === key);
 		});
-		if (form) {
-			ensureField(form, cfg.fieldTab || 'cbshub_active_tab').value = key;
-		}
+		settingsForms().forEach(function (target) {
+			ensureField(target, cfg.fieldTab || 'cbshub_active_tab').value = key;
+		});
 		if (opts.syncUrl !== false) {
 			try {
 				if (window.history && typeof window.history.replaceState === 'function') {
@@ -131,13 +128,16 @@
 		});
 	}
 
-	var form = findForm();
+	var forms = settingsForms();
+	var form = forms.length ? forms[0] : null;
 	var current =
 		document.documentElement.getAttribute('data-cbs-tab') ||
 		cfg.defaultTab ||
 		'';
-	if (form && current) {
-		ensureField(form, cfg.fieldTab || 'cbshub_active_tab').value = current;
+	if (current) {
+		forms.forEach(function (target) {
+			ensureField(target, cfg.fieldTab || 'cbshub_active_tab').value = current;
+		});
 	}
 	var urlHasTab = false;
 	try {
@@ -155,20 +155,20 @@
 	var trustServer = params.has('settings-updated') || params.has('disclosures');
 	if (!trustServer) {
 		try {
-			var raw = cfg.storagePrefix
-				? localStorage.getItem(cfg.storagePrefix + '_disclosures')
-				: null;
-			if (raw) {
+			var storageKey = cfg.storagePrefix ? cfg.storagePrefix + '_disclosures' : '';
+			var raw = storageKey ? localStorage.getItem(storageKey) : null;
+			if (raw !== null) {
 				var stored = JSON.parse(raw);
 				if (Array.isArray(stored)) {
+					var openSet = {};
 					stored.forEach(function (id) {
-						if (!allowedId(id)) {
+						openSet[id] = true;
+					});
+					disclosureNodes().forEach(function (el) {
+						if (!allowedId(el.id)) {
 							return;
 						}
-						var el = document.getElementById(id);
-						if (el && el.tagName === 'DETAILS') {
-							el.open = true;
-						}
+						el.open = !!openSet[el.id];
 					});
 				}
 			}
@@ -176,15 +176,19 @@
 	}
 	collectOpen(form);
 
-	if (form) {
-		form.addEventListener(
+	forms.forEach(function (target) {
+		target.addEventListener(
 			'submit',
 			function () {
-				collectOpen(form);
+				collectOpen(target);
+				var tab = allowedTab(document.documentElement.getAttribute('data-cbs-tab') || '');
+				if (tab) {
+					ensureField(target, cfg.fieldTab || 'cbshub_active_tab').value = tab;
+				}
 			},
 			true
 		);
-	}
+	});
 	disclosureNodes().forEach(function (el) {
 		el.addEventListener('toggle', function () {
 			collectOpen(form);
