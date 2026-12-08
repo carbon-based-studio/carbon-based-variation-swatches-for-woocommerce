@@ -9,7 +9,7 @@
     "phpstan/extension-installer": "^1.4",
     "php-stubs/woocommerce-stubs": "^8.0",
     "phpstan/phpstan": "^2.1",
-    "phpunit/phpunit": "^9.6",
+    "phpunit/phpunit": "^13.5",
     "szepeviktor/phpstan-wordpress": "^2.0",
     "wp-coding-standards/wpcs": "^3.0"
   },
