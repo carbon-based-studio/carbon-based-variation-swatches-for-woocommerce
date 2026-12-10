@@ -15,6 +15,10 @@ on:
         type: boolean
         default: true
 
+concurrency:
+  group: wordpress-org-${{ github.event.release.tag_name || inputs.tag || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
