@@ -11,6 +11,8 @@ defined( 'ABSPATH' ) || exit;
 
 final class CBS_Variation_Swatches_Plugin {
 
+    private static $js_enabled_head_hooked = false;
+
 	/** @var array<string, mixed> */
 	private $opts;
 
@@ -22,6 +24,9 @@ final class CBS_Variation_Swatches_Plugin {
      */
     private $related_preresolved = [];
 
+    /** @var array{0: string, 1: int}|null */
+    private $loop_placement_hook = null;
+
 	public function __construct() {
 		$this->opts = CBS_Variation_Swatches_Settings::get();
 		add_action( 'update_option_' . CBS_Variation_Swatches_Settings::OPTION_KEY, [ $this, 'reload_options' ] );
@@ -29,7 +34,7 @@ final class CBS_Variation_Swatches_Plugin {
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ], 100 );
         add_action( 'woocommerce_before_shop_loop', [ $this, 'prewarm_term_cache' ] );
 
-        add_action( 'woocommerce_after_shop_loop_item', [ $this, 'render_buttons' ], 9 );
+        $this->register_loop_placement_hook();
 
         add_filter( 'woocommerce_loop_add_to_cart_link',    [ $this, 'replace_atc_button' ], 10, 3 );
         add_filter( 'woocommerce_variable_sale_price_html', [ $this, 'suppress_price_range' ], 10, 2 );
@@ -53,7 +58,107 @@ final class CBS_Variation_Swatches_Plugin {
 
 	public function reload_options(): void {
 		$this->opts = CBS_Variation_Swatches_Settings::get();
+        $this->unregister_loop_placement_hook();
+        $this->register_loop_placement_hook();
 	}
+
+    /**
+     * WooCommerce loop hook + priority for archive swatches (Locations → Button placement).
+     *
+     * @return array{0: string, 1: int}
+     */
+    private function get_loop_placement_hook(): array {
+        $placement = (string) ( $this->opts['placement'] ?? 'after_price' );
+        switch ( $placement ) {
+            case 'before_title':
+                return [ 'woocommerce_before_shop_loop_item_title', 5 ];
+            case 'after_title':
+                return [ 'woocommerce_after_shop_loop_item_title', 5 ];
+            case 'after_atc':
+                return [ 'woocommerce_after_shop_loop_item', 15 ];
+            case 'after_price':
+            default:
+                return [ 'woocommerce_after_shop_loop_item', 9 ];
+        }
+    }
+
+    private function register_loop_placement_hook(): void {
+        [ $hook, $priority ] = $this->get_loop_placement_hook();
+        $this->loop_placement_hook = [ $hook, $priority ];
+        add_action( $hook, [ $this, 'render_buttons' ], $priority );
+    }
+
+    private function unregister_loop_placement_hook(): void {
+        if ( null === $this->loop_placement_hook ) {
+            return;
+        }
+        [ $hook, $priority ] = $this->loop_placement_hook;
+        remove_action( $hook, [ $this, 'render_buttons' ], $priority );
+        $this->loop_placement_hook = null;
+    }
+
+    /**
+     * Whether this variable product can render archive/loop swatch rows.
+     *
+     * @param mixed $product WooCommerce product in the loop.
+     */
+    private function product_supports_loop_swatches( $product ): bool {
+        if ( ! $product instanceof \WC_Product || ! $product->is_type( 'variable' ) ) {
+            return false;
+        }
+
+        $attributes = $product->get_attributes();
+        if ( empty( $attributes ) ) {
+            return false;
+        }
+
+        $renderable_rows = 0;
+        foreach ( $attributes as $attr ) {
+            if ( ! $attr->get_variation() ) {
+                continue;
+            }
+            if ( $attr->is_taxonomy() ) {
+                if ( empty( $attr->get_terms() ) ) {
+                    continue;
+                }
+            } elseif ( empty( $attr->get_options() ) ) {
+                continue;
+            }
+            $renderable_rows++;
+        }
+
+        return $renderable_rows > 0;
+    }
+
+    /**
+     * Canonical value for loop hidden inputs / JS cache keys (matches render_buttons).
+     */
+    private function canonical_loop_attr_value( string $attr_value ): string {
+        if ( $attr_value === '' ) {
+            return '';
+        }
+
+        return sanitize_title( $attr_value );
+    }
+
+    /**
+     * attr_string for preresolved / varCache (must match browser cacheKey()).
+     */
+    private function build_attr_string_from_variation( \WC_Product_Variation $variation ): string {
+        $parts = [];
+        foreach ( $variation->get_variation_attributes() as $attr_name => $attr_value ) {
+            if ( $attr_value === '' || $attr_value === null ) {
+                continue;
+            }
+            $key         = ( strpos( (string) $attr_name, 'attribute_' ) === 0 )
+                ? (string) $attr_name
+                : 'attribute_' . $attr_name;
+            $canonical   = $this->canonical_loop_attr_value( (string) $attr_value );
+            $parts[]     = $key . '=' . rawurlencode( $canonical );
+        }
+
+        return implode( '&', $parts );
+    }
 
     private function is_enabled() {
         if ( is_shop()             && $this->opts['enable_shop'] )     return true;
@@ -110,19 +215,15 @@ final class CBS_Variation_Swatches_Plugin {
                 $price_html = '<span class="price">' . $price_html . '</span>';
             }
 
-            $attr_parts = [];
-            foreach ( $variation->get_variation_attributes() as $attr_name => $attr_value ) {
-                $key          = ( strpos( $attr_name, 'attribute_' ) === 0 )
-                                ? $attr_name
-                                : 'attribute_' . $attr_name;
-                $attr_parts[] = $key . '=' . rawurlencode( $attr_value );
+            $attr_string = $this->build_attr_string_from_variation( $variation );
+            if ( $attr_string === '' ) {
+                continue;
             }
-            if ( empty( $attr_parts ) ) continue;
 
             $data[] = [
                 'variation_id' => $variation_id,
                 'price_html'   => $price_html,
-                'attr_string'  => implode( '&', $attr_parts ),
+                'attr_string'  => $attr_string,
             ];
         }
         return $data;
@@ -349,6 +450,17 @@ final class CBS_Variation_Swatches_Plugin {
             true
         );
 
+        if ( ! self::$js_enabled_head_hooked ) {
+            self::$js_enabled_head_hooked = true;
+            add_action(
+                'wp_head',
+                static function (): void {
+                    wp_print_inline_script_tag( 'document.documentElement.classList.add("cbs-vs-js");' );
+                },
+                99
+            );
+        }
+
         wp_localize_script(
             CBS_Variation_Swatches_Assets::SCRIPT_HANDLE,
             CBS_Variation_Swatches_Assets::JS_OBJECT_NAME,
@@ -374,22 +486,19 @@ final class CBS_Variation_Swatches_Plugin {
     // =========================================================================
 
     public function render_buttons() {
-        if ( ! $this->is_enabled() ) return;
+        if ( ! $this->is_enabled() ) {
+            return;
+        }
         global $product;
-        if ( ! $product || ! $product->is_type( 'variable' ) ) return;
+        if ( ! $this->product_supports_loop_swatches( $product ) ) {
+            return;
+        }
 
         $product_id = $product->get_id();
         $attributes = $product->get_attributes();
-        if ( empty( $attributes ) ) return;
+        $defaults   = $product->get_default_attributes();
 
-        $defaults      = $product->get_default_attributes();
-        $has_variation = false;
-        foreach ( $attributes as $attr ) {
-            if ( $attr->get_variation() ) { $has_variation = true; break; }
-        }
-        if ( ! $has_variation ) return;
-
-        echo '<div class="cbs-vs-wrap" data-product_id="' . esc_attr( $product_id ) . '">';
+        echo '<div class="cbs-vs-wrap" data-product_id="' . esc_attr( (string) $product_id ) . '">';
         echo '<div class="cbs-vs-price"></div>';
 
         foreach ( $attributes as $attr ) {
@@ -454,7 +563,9 @@ final class CBS_Variation_Swatches_Plugin {
     // =========================================================================
 
     public function replace_atc_button( $html, $product, $args ) {
-        if ( ! $product->is_type( 'variable' ) || ! $this->is_enabled() ) return $html;
+        if ( ! $this->is_enabled() || ! $this->product_supports_loop_swatches( $product ) ) {
+            return $html;
+        }
         return '';
     }
 
@@ -467,12 +578,21 @@ final class CBS_Variation_Swatches_Plugin {
      *   product loop, and false outside one — so the main product price is safe.
      */
     public function suppress_price_range( $price_html, $product ) {
+        if ( ! $this->product_supports_loop_swatches( $product ) ) {
+            return $price_html;
+        }
         if ( is_product() ) {
-            if ( ! $this->opts['enable_related'] ) return $price_html;
-            if ( ! wc_get_loop_prop( 'loop' ) )    return $price_html;
+            if ( ! $this->opts['enable_related'] ) {
+                return $price_html;
+            }
+            if ( ! wc_get_loop_prop( 'loop' ) ) {
+                return $price_html;
+            }
             return '';
         }
-        if ( ! $this->is_enabled() ) return $price_html;
+        if ( ! $this->is_enabled() ) {
+            return $price_html;
+        }
         return '';
     }
 }

@@ -1,0 +1,37 @@
+<svg width="154" height="154" viewBox="0 0 154 154" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+<title>Carbon Based Auto Category Thumbnails</title>
+<g clip-path="url(#clip0_cbsacat_dashboard)">
+<rect width="154" height="154" rx="24" fill="#195A5B"/>
+<path d="M128 2C141.255 2 152 12.7452 152 26V128C152 141.255 141.255 152 128 152H26C12.7452 152 2 141.255 2 128V26C2 12.7452 12.7452 2 26 2H128ZM25 9C16.1634 9 9 16.1634 9 25V129C9 137.837 16.1634 145 25 145H129C137.837 145 145 137.837 145 129V25C145 16.1634 137.837 9 129 9H25Z" fill="white"/>
+<rect x="27" y="26" width="48" height="49" rx="4" fill="white"/>
+<rect x="27" y="79" width="48" height="49" rx="4" fill="white" fill-opacity="0.72"/>
+<rect x="79" y="26" width="48" height="49" rx="4" fill="white" fill-opacity="0.72"/>
+<rect x="79" y="79" width="48" height="49" rx="4" fill="white"/>
+<circle cx="36.8134" cy="40.8134" r="5.8134" fill="#195A5B"/>
+<path d="M44.3062 55.4976L53.8159 67.1244H34.7965L44.3062 55.4976Z" fill="#195A5B"/>
+<path d="M44.9646 67.1244L61.7464 47.7464L70.1436 57.4426V67.1244H44.9646Z" fill="#195A5B"/>
+<path d="M110.2 103.5C110.2 107.851 106.673 111.378 102.322 111.378C97.9708 111.378 94.4436 107.851 94.4436 103.5C94.4436 99.149 97.9708 95.6217 102.322 95.6217C106.673 95.6217 110.2 99.149 110.2 103.5Z" fill="#195A5B" stroke="#195A5B"/>
+<use xlink:href="#stroke0_cbsacat_dashboard" fill="#195A5B"/>
+<use xlink:href="#stroke1_cbsacat_dashboard" fill="#195A5B"/>
+<use xlink:href="#stroke2_cbsacat_dashboard" fill="#195A5B"/>
+<use xlink:href="#stroke3_cbsacat_dashboard" fill="#195A5B"/>
+<mask id="stroke4_cbsacat_dashboard" fill="white">
+<use xlink:href="#stroke0_cbsacat_dashboard"/>
+<use xlink:href="#stroke1_cbsacat_dashboard"/>
+<use xlink:href="#stroke2_cbsacat_dashboard"/>
+<use xlink:href="#stroke3_cbsacat_dashboard"/>
+</mask>
+<path d="M123.178 111.789C123.178 114.201 121.223 116.157 118.811 116.157C116.399 116.157 114.443 114.201 114.443 111.789C114.443 109.377 116.399 107.422 118.811 107.422C121.223 107.422 123.178 109.377 123.178 111.789ZM100.539 119.9C100.539 122.164 98.7035 124 96.4391 124C94.1747 124 92.3391 122.164 92.3391 119.9C92.3391 117.636 94.1747 115.8 96.4391 115.8C98.7035 115.8 100.539 117.636 100.539 119.9ZM90.2 113.839C90.2 116.103 88.3644 117.939 86.1 117.939C83.8356 117.939 82 116.103 82 113.839C82 111.575 83.8356 109.739 86.1 109.739C88.3644 109.739 90.2 111.575 90.2 113.839ZM108.739 88.1696C108.739 91.0246 106.425 93.3391 103.57 93.3391C100.714 93.3391 98.4 91.0246 98.4 88.1696C98.4 85.3145 100.714 83 103.57 83C106.425 83 108.739 85.3145 108.739 88.1696Z" stroke-width="2" stroke="#195A5B" mask="url(#stroke4_cbsacat_dashboard)"/>
+<path d="M87.8827 113.483L97.3305 106.887" stroke-width="2" stroke="#195A5B"/>
+<path d="M96.5146 119.372L101.382 108.929M103.391 100.437L103.38 88.9149M106.6 106.53L117.214 111.014" stroke-width="2" stroke="#195A5B"/>
+</g>
+<defs>
+<clipPath id="clip0_cbsacat_dashboard">
+<rect width="154" height="154" fill="white"/>
+</clipPath>
+<path id="stroke0_cbsacat_dashboard" d="M123.178 111.789C123.178 114.201 121.223 116.157 118.811 116.157C116.399 116.157 114.443 114.201 114.443 111.789C114.443 109.377 116.399 107.422 118.811 107.422C121.223 107.422 123.178 109.377 123.178 111.789Z"/>
+<path id="stroke1_cbsacat_dashboard" d="M100.539 119.9C100.539 122.164 98.7035 124 96.4391 124C94.1747 124 92.3391 122.164 92.3391 119.9C92.3391 117.636 94.1747 115.8 96.4391 115.8C98.7035 115.8 100.539 117.636 100.539 119.9Z"/>
+<path id="stroke2_cbsacat_dashboard" d="M90.2 113.839C90.2 116.103 88.3644 117.939 86.1 117.939C83.8356 117.939 82 116.103 82 113.839C82 111.575 83.8356 109.739 86.1 109.739C88.3644 109.739 90.2 111.575 90.2 113.839Z"/>
+<path id="stroke3_cbsacat_dashboard" d="M108.739 88.1696C108.739 91.0246 106.425 93.3391 103.57 93.3391C100.714 93.3391 98.4 91.0246 98.4 88.1696C98.4 85.3145 100.714 83 103.57 83C106.425 83 108.739 85.3145 108.739 88.1696Z"/>
+</defs>
+</svg>

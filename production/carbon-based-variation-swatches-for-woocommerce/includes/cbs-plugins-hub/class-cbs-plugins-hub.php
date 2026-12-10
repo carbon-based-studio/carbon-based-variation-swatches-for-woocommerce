@@ -581,7 +581,7 @@ final class CBSHUB_Plugins_Hub {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin screen routing only.
-		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( (string) $_GET['page'] ) ) : '';
 		if ( $page !== CBSHUB_PLUGINS_PARENT_SLUG ) {
 			return;
 		}
@@ -707,7 +707,7 @@ final class CBSHUB_Plugins_Hub {
 			'manage_options',
 			$slug,
 			[ $this, 'render_dashboard' ],
-			'dashicons-admin-plugins',
+			'none',
 			65
 		);
 	}

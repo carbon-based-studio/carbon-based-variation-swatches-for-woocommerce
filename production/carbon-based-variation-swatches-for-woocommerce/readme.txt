@@ -3,8 +3,8 @@ Contributors: carbonbasedstudio
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
-Updated: 2026-12-09
+Stable tag: 1.0.4
+Updated: 2026-12-11
 WC requires at least: 8.0
 WC tested up to: 11.3
 License: GPLv2 or later
@@ -28,7 +28,18 @@ Settings live under **Carbon Based → Variation Swatches** when other Carbon Ba
 
 == Changelog ==
 
+= 1.0.4 =
+* Hub update (1.4.45): WordPress 7.2 admin menu icon alignment for the Carbon Based parent menu.
+
+= 1.0.3 =
+* Restored Appearance and Advanced settings controls on the admin screen.
+* Archive button placement setting now moves swatches and the loop Add to Cart control on shop, category, and related product loops.
+* Faster default variation prices on archives when products use custom attribute labels.
+* Variable products that cannot show swatches keep the normal price and Add to Cart link.
+* Single product variation dropdowns stay available when JavaScript is turned off.
+
 = 1.0.2 =
+* Hub update (1.4.44): adds Auto Category Thumbnails to the Carbon Based dashboard catalog.
 * Tested with WordPress 7.2.
 
 = 1.0.1 =

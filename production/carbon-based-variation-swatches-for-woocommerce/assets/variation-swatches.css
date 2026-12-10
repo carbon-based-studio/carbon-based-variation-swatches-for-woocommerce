@@ -176,11 +176,11 @@ li.product-type-variable > .cbs-vs-atc-btn {
    .cbs-vs-single-initialized. visibility:hidden chosen over display:none so the
    table retains its layout space â€” no jump when buttons appear.
    ============================================================================= */
-table.variations:not(.cbs-vs-single-initialized) {
+html.cbs-vs-js table.variations:not(.cbs-vs-single-initialized) {
     visibility: hidden;
 }
 
-table.variations.cbs-vs-single-initialized {
+html.cbs-vs-js table.variations.cbs-vs-single-initialized {
     visibility: visible;
 }
 

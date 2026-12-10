@@ -1,27 +1,28 @@
 /**
  * Carbon Based parent menu icon — mask + currentColor (inherits WP admin menu colours).
  *
- * Register the menu with a dashicons-* slug (not a data: image) so core does not add
- * menu-icon-generic and an <img> placeholder. Only this ::before is painted.
+ * Register the menu with icon 'none' so WordPress 7.2+ does not inject inline SVG / svg-icon
+ * flex layout for dashicons-admin-plugins. Only this ::before is painted.
  */
 #adminmenu #toplevel_page_carbon-based-plugins .wp-menu-image {
 	background: none !important;
 	background-image: none !important;
 }
 
-#adminmenu #toplevel_page_carbon-based-plugins .wp-menu-image img {
+#adminmenu #toplevel_page_carbon-based-plugins .wp-menu-image img,
+#adminmenu #toplevel_page_carbon-based-plugins .wp-menu-image svg {
 	display: none !important;
 }
 
 #adminmenu #toplevel_page_carbon-based-plugins div.wp-menu-image::before {
 	content: "" !important;
 	display: block;
-	float: left;
 	width: 20px;
 	height: 20px;
-	margin: 0;
-	padding: 7px 8px;
+	margin: 0 auto;
+	padding: 7px 0;
 	font: 0/0 sans-serif !important;
+	float: none;
 	background-color: currentColor;
 	mask-image: var(--cbs-menu-icon-mask);
 	mask-repeat: no-repeat;

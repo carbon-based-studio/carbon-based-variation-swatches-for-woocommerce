@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Carbon Based Variation Swatches for WooCommerce
  * Description: Lightweight variation swatches for WooCommerce product pages and archives with pre-warmed caches and server-side default variation resolution.
- * Version: 1.0.2
- * Updated: 2026-12-09
+ * Version: 1.0.4
+ * Updated: 2026-12-11
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -63,7 +63,7 @@ add_action(
 );
 
 require_once __DIR__ . '/includes/cbs-plugins-hub/bootstrap.php';
-cbshub_plugins_hub_register( __DIR__ . '/includes/cbs-plugins-hub', '1.4.43', __FILE__ );
+cbshub_plugins_hub_register( __DIR__ . '/includes/cbs-plugins-hub', '1.4.45', __FILE__ );
 
 define( 'CBS_VARIATION_SWATCHES_VERSION', cbshub_plugins_hub_plugin_version( __FILE__ ) );
 define( 'CBS_VARIATION_SWATCHES_PLUGIN_FILE', __FILE__ );
