@@ -134,6 +134,112 @@ final class CBSHUB_Plugins_Hub {
 	}
 
 	/**
+	 * Shared admin Select2 multi/tags (static options) assets.
+	 *
+	 * @return array<int, string> Script handles for dependency lists.
+	 */
+	public static function enqueue_admin_selects(): array {
+		if ( wp_style_is( 'woocommerce_admin_styles', 'registered' ) ) {
+			wp_enqueue_style( 'woocommerce_admin_styles' );
+		}
+		if ( wp_style_is( 'select2', 'registered' ) ) {
+			wp_enqueue_style( 'select2' );
+		}
+		if ( wp_script_is( 'wc-enhanced-select', 'registered' ) ) {
+			wp_enqueue_script( 'wc-enhanced-select' );
+		} elseif ( wp_script_is( 'selectWoo', 'registered' ) ) {
+			wp_enqueue_script( 'selectWoo' );
+		}
+
+		$js_rel   = 'assets/cbs-admin-selects.js';
+		$css_rel  = 'assets/cbs-admin-selects.css';
+		$js_url   = self::hub_asset_url( $js_rel );
+		if ( $js_url === '' ) {
+			return array( 'jquery' );
+		}
+
+		$handle    = 'cbshub-plugins-hub-admin-selects';
+		$js_ver    = self::hub_asset_cache_ver( $js_rel );
+		$css_ver   = self::hub_asset_cache_ver( $css_rel );
+		$css_url   = self::hub_asset_url( $css_rel );
+		$style_h   = $handle . '-style';
+		$style_dep = array();
+		if ( wp_style_is( 'woocommerce_admin_styles', 'enqueued' ) ) {
+			$style_dep[] = 'woocommerce_admin_styles';
+		} elseif ( wp_style_is( 'select2', 'enqueued' ) ) {
+			$style_dep[] = 'select2';
+		}
+
+		if ( $css_url !== '' && ! wp_style_is( $style_h, 'registered' ) ) {
+			wp_register_style( $style_h, $css_url, $style_dep, $css_ver );
+		}
+		if ( wp_style_is( $style_h, 'registered' ) ) {
+			wp_enqueue_style( $style_h );
+		}
+
+		$script_deps = array( 'jquery' );
+		if ( wp_script_is( 'wc-enhanced-select', 'enqueued' ) || wp_script_is( 'wc-enhanced-select', 'registered' ) ) {
+			$script_deps[] = 'wc-enhanced-select';
+		} elseif ( wp_script_is( 'selectWoo', 'enqueued' ) || wp_script_is( 'selectWoo', 'registered' ) ) {
+			$script_deps[] = 'selectWoo';
+		}
+
+		if ( ! wp_script_is( $handle, 'registered' ) ) {
+			wp_register_script( $handle, $js_url, $script_deps, $js_ver, true );
+		}
+		wp_enqueue_script( $handle );
+		$script_deps[] = $handle;
+
+		return $script_deps;
+	}
+
+	/**
+	 * Shared admin product search (Select2 title-only ajax + table remove button styles).
+	 *
+	 * @return array<int, string> Script handles for dependency lists.
+	 */
+	public static function enqueue_admin_product_search(): array {
+		$script_deps = self::enqueue_admin_selects();
+
+		$js_rel  = 'assets/cbs-admin-product-search.js';
+		$css_rel = 'assets/cbs-admin-product-search.css';
+		$js_url  = self::hub_asset_url( $js_rel );
+		if ( $js_url === '' ) {
+			return $script_deps;
+		}
+
+		$handle   = 'cbshub-plugins-hub-admin-product-search';
+		$js_ver   = self::hub_asset_cache_ver( $js_rel );
+		$css_ver  = self::hub_asset_cache_ver( $css_rel );
+		$css_url  = self::hub_asset_url( $css_rel );
+		$style_h  = $handle . '-style';
+		$selects_style = 'cbshub-plugins-hub-admin-selects-style';
+		$style_dep     = wp_style_is( $selects_style, 'enqueued' ) || wp_style_is( $selects_style, 'registered' )
+			? array( $selects_style )
+			: array();
+
+		if ( $css_url !== '' && ! wp_style_is( $style_h, 'registered' ) ) {
+			wp_register_style( $style_h, $css_url, $style_dep, $css_ver );
+		}
+		if ( wp_style_is( $style_h, 'registered' ) ) {
+			wp_enqueue_style( $style_h );
+		}
+
+		$search_deps = array( 'cbshub-plugins-hub-admin-selects' );
+		if ( wp_script_is( 'wc-enhanced-select', 'registered' ) ) {
+			$search_deps[] = 'wc-enhanced-select';
+		}
+
+		if ( ! wp_script_is( $handle, 'registered' ) ) {
+			wp_register_script( $handle, $js_url, $search_deps, $js_ver, true );
+		}
+		wp_enqueue_script( $handle );
+		$script_deps[] = $handle;
+
+		return array_values( array_unique( $script_deps ) );
+	}
+
+	/**
 	 * Public URL for a file in the winning hub bundle (admin enqueue).
 	 */
 	public static function hub_asset_url( string $relative ): string {
@@ -186,6 +292,11 @@ final class CBSHUB_Plugins_Hub {
 		if ( is_readable( $license_ui ) ) {
 			require_once $license_ui;
 			CBSHUB_Plugins_Hub_License_Settings::flush_queue();
+		}
+
+		$product_search = self::$hub_dir . 'product-search.php';
+		if ( is_readable( $product_search ) ) {
+			require_once $product_search;
 		}
 	}
 

@@ -1,0 +1,54 @@
+/**
+ * CBS admin — title-only product search (Select2) and per-row table remove control.
+ */
+
+.cbs-admin-table th.cbs-admin-table__remove,
+.cbs-admin-table td.cbs-admin-table__remove {
+	width: 5.5em;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.wp-core-ui .cbs-admin-wrap button.cbs-admin-table-remove {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	min-height: 16px;
+	max-height: 16px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgb(0 0 0 / 50%);
+	color: #fff;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: none;
+	vertical-align: middle;
+}
+
+.wp-core-ui .cbs-admin-wrap button.cbs-admin-table-remove .cbs-admin-table-remove__icon {
+	display: block;
+	width: 8px;
+	height: 8px;
+	pointer-events: none;
+}
+
+.wp-core-ui .cbs-admin-wrap button.cbs-admin-table-remove:hover,
+.wp-core-ui .cbs-admin-wrap button.cbs-admin-table-remove:focus {
+	background: #b32d2e;
+	color: #fff;
+	border: 0;
+	box-shadow: none;
+	outline: none;
+}
+
+.cbs-admin-product-search-remove-form {
+	display: inline;
+	margin: 0;
+	padding: 0;
+}

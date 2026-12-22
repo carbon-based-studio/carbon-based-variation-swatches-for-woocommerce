@@ -1,0 +1,140 @@
+/**
+ * Shared Select2 / selectWoo styling for Carbon Based Studio plugin admin settings.
+ */
+
+.cbs-admin-wrap select.cbs-admin-select,
+.cbs-admin-wrap select.cbs-admin-product-search {
+	width: 100%;
+	max-width: none;
+	box-sizing: border-box;
+}
+
+/* Visually hide native select once enhanced (accessibility-friendly clip). */
+.cbs-admin-wrap select.cbs-admin-select.enhanced,
+.cbs-admin-wrap select.cbs-admin-product-search.enhanced {
+	border: 0 !important;
+	clip: rect(0 0 0 0) !important;
+	clip-path: inset(50%) !important;
+	height: 1px !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	padding: 0 !important;
+	position: absolute !important;
+	width: 1px !important;
+	white-space: nowrap !important;
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+.cbs-admin-wrap .select2-container {
+	display: block;
+	width: 100% !important;
+	max-width: none;
+	box-sizing: border-box;
+}
+
+.cbs-admin-wrap .select2-container--default .select2-selection--multiple {
+	min-height: 36px;
+	height: auto;
+	border-color: #8c8f94;
+}
+
+.cbs-admin-wrap .select2-container--default.select2-container--focus .select2-selection--multiple,
+.cbs-admin-wrap .select2-container--default.select2-container--open .select2-selection--multiple {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: none;
+}
+
+.cbs-admin-wrap .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+	display: block;
+	overflow: visible;
+	white-space: normal;
+	text-overflow: clip;
+	width: 100%;
+	box-sizing: border-box;
+	padding-bottom: 4px;
+}
+
+.cbs-admin-wrap .select2-container--default .select2-selection--multiple .select2-selection__choice {
+	float: none;
+	display: inline-block;
+	max-width: 100%;
+	height: auto;
+	margin: 4px 4px 0 0;
+	white-space: normal;
+	vertical-align: top;
+	line-height: 1.4;
+}
+
+.cbs-admin-wrap .select2-container--default .select2-search--inline {
+	float: none;
+	display: inline-block;
+	min-width: 8em;
+	width: auto;
+	margin: 0;
+	vertical-align: top;
+}
+
+.cbs-admin-wrap .select2-container--default .select2-search--inline .select2-search__field {
+	margin: 4px 0 0;
+	min-width: 8em;
+	min-height: 28px;
+	width: 100% !important;
+	border: 0 !important;
+	box-shadow: none !important;
+	outline: none !important;
+	background: transparent;
+}
+
+/* Dropdown is appended to body — class comes from dropdownCssClass in JS. */
+.cbs-admin-select-dropdown.select2-dropdown {
+	z-index: 100100;
+	background: #fff;
+	border: 1px solid #8c8f94;
+	border-radius: 0 0 4px 4px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	box-sizing: border-box;
+}
+
+.cbs-admin-select-dropdown .select2-results__option {
+	margin: 0;
+	padding: 6px 10px;
+}
+
+.cbs-admin-select-dropdown .select2-search--dropdown {
+	padding: 4px 6px;
+}
+
+.cbs-admin-select-dropdown .select2-search--dropdown .select2-search__field {
+	border-color: #8c8f94;
+	border-radius: 4px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.cbs-admin-select-dropdown .select2-results__message {
+	padding: 6px 10px;
+	color: #646970;
+}
+
+.cbs-admin-select-dropdown .select2-results__option[aria-selected='true'],
+.cbs-admin-select-dropdown .select2-results__option--selected,
+.cbs-admin-select-dropdown .select2-results__option.cbs-admin-select-already-selected {
+	background-color: #dcdcde !important;
+	color: #1d2327 !important;
+}
+
+.cbs-admin-select-dropdown .select2-results__option--highlighted,
+.cbs-admin-select-dropdown .select2-results__option--highlighted[aria-selected],
+.cbs-admin-select-dropdown .select2-results__option--highlighted.select2-results__option--selectable {
+	background-color: #2271b1 !important;
+	color: #fff !important;
+}
+
+.cbs-admin-select-dropdown .select2-results__option[aria-selected='true'].select2-results__option--highlighted,
+.cbs-admin-select-dropdown .select2-results__option--selected.select2-results__option--highlighted,
+.cbs-admin-select-dropdown .select2-results__option.cbs-admin-select-already-selected.select2-results__option--highlighted {
+	background-color: #2271b1 !important;
+	color: #fff !important;
+}

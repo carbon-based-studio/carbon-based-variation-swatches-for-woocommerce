@@ -63,7 +63,7 @@ add_action(
 );
 
 require_once __DIR__ . '/includes/cbs-plugins-hub/bootstrap.php';
-cbshub_plugins_hub_register( __DIR__ . '/includes/cbs-plugins-hub', '1.4.45', __FILE__ );
+cbshub_plugins_hub_register( __DIR__ . '/includes/cbs-plugins-hub', '1.4.53', __FILE__ );
 
 define( 'CBS_VARIATION_SWATCHES_VERSION', cbshub_plugins_hub_plugin_version( __FILE__ ) );
 define( 'CBS_VARIATION_SWATCHES_PLUGIN_FILE', __FILE__ );

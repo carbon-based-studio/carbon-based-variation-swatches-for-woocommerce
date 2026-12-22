@@ -327,6 +327,38 @@ if ( ! function_exists( 'cbshub_plugins_hub_register_settings_toast_screen' ) ) 
 	}
 }
 
+if ( ! function_exists( 'cbshub_plugins_hub_enqueue_admin_selects' ) ) {
+	/**
+	 * Enqueue shared admin Select2 static multi/tags assets.
+	 *
+	 * @return array<int, string> Script handles for the plugin admin JS dependency list.
+	 */
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared hub API across CBS plugins.
+	function cbshub_plugins_hub_enqueue_admin_selects(): array {
+		if ( class_exists( 'CBSHUB_Plugins_Hub', false ) ) {
+			return CBSHUB_Plugins_Hub::enqueue_admin_selects();
+		}
+
+		return array( 'jquery' );
+	}
+}
+
+if ( ! function_exists( 'cbshub_plugins_hub_enqueue_admin_product_search' ) ) {
+	/**
+	 * Enqueue shared title-only product search assets (Select2 + remove-button CSS).
+	 *
+	 * @return array<int, string> Script handles for the plugin admin JS dependency list.
+	 */
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared hub API across CBS plugins.
+	function cbshub_plugins_hub_enqueue_admin_product_search(): array {
+		if ( class_exists( 'CBSHUB_Plugins_Hub', false ) ) {
+			return CBSHUB_Plugins_Hub::enqueue_admin_product_search();
+		}
+
+		return array( 'jquery' );
+	}
+}
+
 if ( ! function_exists( 'cbshub_plugins_hub_enqueue_admin_color_picker' ) ) {
 	/**
 	 * Enqueue the shared admin colour picker (alpha by default).
@@ -523,6 +555,104 @@ if ( ! function_exists( 'cbshub_plugins_hub_kses_list_pagination' ) ) {
 		}
 
 		return [];
+	}
+}
+
+if ( ! function_exists( 'cbshub_plugins_hub_licensed_plugin_update_icons' ) ) {
+	/**
+	 * Plugin icon URLs for licensed (shop) plugins on Dashboard → Updates.
+	 *
+	 * WordPress reads $update->icons on the update_plugins transient (svg, 2x, 1x).
+	 * Free .org plugins get icons from the directory API; premium updaters must supply these.
+	 *
+	 * @param string $plugin_basename  Plugin basename, e.g. carbon-based-image-controller/carbon-based-image-controller.php.
+	 * @param string $catalog_icon_id  License / catalog id for hub fallback, e.g. image-controller.
+	 * @return array<string, string>
+	 */
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared hub API across CBS plugins.
+	function cbshub_plugins_hub_licensed_plugin_update_icons( string $plugin_basename, string $catalog_icon_id = '' ): array {
+		$plugin_basename = wp_normalize_path( ltrim( $plugin_basename, '/' ) );
+		if ( $plugin_basename === '' || str_contains( $plugin_basename, '..' ) ) {
+			return array();
+		}
+
+		$main_file = WP_PLUGIN_DIR . '/' . $plugin_basename;
+		if ( ! is_readable( $main_file ) ) {
+			return array();
+		}
+
+		$icons      = array();
+		$candidates = array(
+			'svg' => 'assets/admin/dashboard-icon.svg',
+			'2x'  => 'assets/admin/icon-256x256.png',
+			'1x'  => 'assets/admin/icon-128x128.png',
+		);
+
+		foreach ( $candidates as $key => $relative ) {
+			$disk = plugin_dir_path( $main_file ) . $relative;
+			if ( is_readable( $disk ) ) {
+				$icons[ $key ] = plugins_url( $relative, $main_file );
+			}
+		}
+
+		$catalog_icon_id = sanitize_key( $catalog_icon_id );
+		if ( $catalog_icon_id !== '' && ! isset( $icons['svg'] ) ) {
+			$relative = 'includes/cbs-plugins-hub/assets/plugin-icons/' . $catalog_icon_id . '.svg';
+			$disk     = plugin_dir_path( $main_file ) . $relative;
+			if ( is_readable( $disk ) ) {
+				$icons['svg'] = plugins_url( $relative, $main_file );
+			}
+		}
+
+		if ( ! isset( $icons['svg'] ) ) {
+			$relative = 'includes/cbs-plugins-hub/assets/cbs-default-licensed-update-icon.svg';
+			$disk     = plugin_dir_path( $main_file ) . $relative;
+			if ( is_readable( $disk ) ) {
+				$icons['svg'] = plugins_url( $relative, $main_file );
+			}
+		}
+
+		/**
+		 * Filter update-screen icon URLs for a licensed CBS plugin.
+		 *
+		 * @param array<string, string> $icons             svg / 1x / 2x URLs.
+		 * @param string                $plugin_basename   Plugin basename path.
+		 * @param string                $catalog_icon_id   License catalog id passed to the helper.
+		 */
+		return apply_filters( 'cbshub_plugins_hub_licensed_plugin_update_icons', $icons, $plugin_basename, $catalog_icon_id );
+	}
+}
+
+if ( ! function_exists( 'cbshub_plugins_hub_licensed_plugin_information_sections' ) ) {
+	/**
+	 * plugins_api sections for licensed (shop) plugins (Description + full Changelog).
+	 *
+	 * Values are HTML from the licensing update-check response (parsed readme.txt in the offered zip).
+	 *
+	 * @param array<string, mixed> $update_check Response from CBS licensing update-check.
+	 * @return array<string, string>
+	 */
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- Shared hub API across CBS plugins.
+	function cbshub_plugins_hub_licensed_plugin_information_sections( array $update_check ): array {
+		$sections = array();
+
+		$description = trim( (string) ( $update_check['description'] ?? '' ) );
+		if ( $description !== '' ) {
+			$sections['description'] = $description;
+		}
+
+		$changelog = trim( (string) ( $update_check['changelog'] ?? '' ) );
+		if ( $changelog !== '' ) {
+			$sections['changelog'] = $changelog;
+		}
+
+		/**
+		 * Filter plugins_api sections for a licensed CBS plugin.
+		 *
+		 * @param array<string, string> $sections     Description and changelog HTML.
+		 * @param array<string, mixed>  $update_check Licensing update-check payload.
+		 */
+		return apply_filters( 'cbshub_plugins_hub_licensed_plugin_information_sections', $sections, $update_check );
 	}
 }
 
