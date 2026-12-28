@@ -106,12 +106,18 @@ li.product-type-variable {
     flex-direction: column;
 }
 
-li.product-type-variable > a.woocommerce-LoopProduct-link  { order: 1; }
-li.product-type-variable > .responsive-shop-summary-wrap   { order: 2; }
-li.product-type-variable > .cbs-vs-wrap                    { order: 3; }
-li.product-type-variable > .cbs-vs-atc-btn                 { order: 4; }
-li.product-type-variable > .added_to_cart,
-li.product-type-variable .responsive-shop-summary-wrap .added_to_cart { order: 4; }
+li.product-type-variable > a.woocommerce-loop-product__link,
+li.product-type-variable > a.woocommerce-LoopProduct-link {
+	order: 1;
+}
+li.product-type-variable > .cbs-vs-wrap {
+	order: 2;
+}
+li.product-type-variable > .cbs-vs-atc-btn,
+li.product-type-variable > a.added_to_cart,
+li.product-type-variable > .added_to_cart {
+	order: 3;
+}
 
 
 /* =============================================================================
@@ -150,22 +156,24 @@ li.product-type-variable .responsive-shop-summary-wrap .added_to_cart { order: 4
     pointer-events: none;
 }
 
-.woocommerce .responsive-shop-summary-wrap a.button.cbs-vs-atc-btn {
-    display: none !important;
+li.product-type-variable > a.woocommerce-loop-product__link .cbs-vs-atc-btn,
+li.product-type-variable > a.woocommerce-LoopProduct-link .cbs-vs-atc-btn {
+	display: none !important;
 }
 
-li.product-type-variable > .cbs-vs-atc-btn {
-    display: block;
-    text-align: center;
-    margin-bottom: 0;
+.woocommerce li.product-type-variable > a.button.cbs-vs-atc-btn {
+	display: block !important;
+	text-align: center;
+	margin-bottom: 0;
 }
 
 
 /* =============================================================================
    ARCHIVE â€” HIDE WC / TIERED PRICING RANGE PRICE
    ============================================================================= */
-.product:has(.cbs-vs-wrap) .responsive-shop-summary-wrap > .price {
-    display: none !important;
+.product:has(.cbs-vs-wrap) a.woocommerce-loop-product__link .price,
+.product:has(.cbs-vs-wrap) a.woocommerce-LoopProduct-link .price {
+	display: none !important;
 }
 
 
